@@ -1768,6 +1768,22 @@
       const item = senarai[idx] || senarai[0];
       if (!item) return;
 
+      const inTarikh = document.getElementById('in-tarikh');
+      if (inTarikh && !inTarikh.value) {
+        inTarikh.valueAsDate = new Date();
+      }
+      kemaskiniHariDariTarikh();
+
+      const inMasa = document.getElementById('in-masa');
+      if (inMasa && !inMasa.value.trim()) {
+        inMasa.value = '2.00 - 3.30 petang';
+      }
+
+      const inKelas = document.getElementById('in-kelas');
+      if (inKelas && !inKelas.value.trim()) {
+        inKelas.value = `${tingkatanAktif} Alfarabi`;
+      }
+
       const selTajuk = document.getElementById('sel-tajuk-rph');
       if (selTajuk) selTajuk.value = `${bId}|${idx}`;
 
@@ -2257,6 +2273,23 @@
 
     function pilihMingguRPT() {
       const noM = parseInt(document.getElementById('sel-minggu')?.value || '1', 10);
+
+      const inTarikh = document.getElementById('in-tarikh');
+      if (inTarikh && !inTarikh.value) {
+        inTarikh.valueAsDate = new Date();
+      }
+      kemaskiniHariDariTarikh();
+
+      const inMasa = document.getElementById('in-masa');
+      if (inMasa && !inMasa.value.trim()) {
+        inMasa.value = '2.00 - 3.30 petang';
+      }
+
+      const inKelas = document.getElementById('in-kelas');
+      if (inKelas && !inKelas.value.trim()) {
+        inKelas.value = `${tingkatanAktif} Alfarabi`;
+      }
+
       const itemM = dapatkanTaburanMingguAktif().find(x => x.minggu === noM);
       if (itemM && itemM.bidang) {
         const selB = document.getElementById('sel-bidang');
@@ -2373,6 +2406,10 @@
         document.getElementById('in-hasil').value = '';
         document.getElementById('in-aktiviti').value = '';
         document.getElementById('in-refleksi').value = '';
+        ['in-masa', 'in-kelas'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
       }
       kemaskiniPratonton();
       if (mod === 'kosong') {
@@ -2380,11 +2417,17 @@
         emkDipilihKKQ.clear();
         binaCipKarakterKKQ();
         binaCipEMKKKQ();
-        ['out-bidang', 'out-topik', 'out-objektif', 'out-hasil', 'out-karakter-emk', 'out-pbd'].forEach(id => {
+        const inTarikh = document.getElementById('in-tarikh');
+        if (inTarikh) inTarikh.value = '';
+        const selHari = document.getElementById('sel-hari');
+        if (selHari) selHari.value = '';
+        const selMinggu = document.getElementById('sel-minggu');
+        if (selMinggu) selMinggu.value = '';
+        ['out-bidang', 'out-topik', 'out-objektif', 'out-hasil', 'out-karakter-emk', 'out-pbd', 'out-minggu', 'out-hari', 'out-tarikh', 'out-masa', 'out-kelas'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.textContent = '';
         });
-        toast('Semua ruang RPH telah dikosongkan. Anda boleh terus menaip pada borang atau jadual RPH.');
+        toast('Semua ruang RPH termasuk Minggu, Hari, Tarikh, Masa dan Kelas telah dikosongkan.');
       } else {
         const inObj = document.getElementById('in-objektif');
         if (inObj) inObj.value = '';
@@ -3750,6 +3793,7 @@
       kemaskiniHariDariTarikh();
       paparTetapan();
       tukarTingkatan(1, false);
+      kosongkanKertasRPH('kosong');
       renderRekodRPH();
       paparRankingPrestasiKKQ();
     };
@@ -3932,6 +3976,71 @@
       paparTetapan();
       tutupModalTetapan();
       toast('Tetapan dashboard KKQ berjaya disimpan!');
+    }
+
+    async function ujiSambunganGoogleDriveKKQ() {
+      const url = (document.getElementById('in-tet-gdrive-url')?.value || tetapan.gdriveUrl || '').trim();
+      const statusEl = document.getElementById('status-uji-gdrive');
+      if (!url) {
+        if (statusEl) statusEl.textContent = 'Sila masukkan URL Apps Script Web App terlebih dahulu.';
+        toast('URL Apps Script kosong.');
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Menguji sambungan ke Google Drive...';
+      try {
+        await fetch(url, { method: 'GET', mode: 'no-cors' });
+        if (statusEl) statusEl.textContent = 'Sambungan dihantar (no-cors). Sila sahkan deployment Web App sebagai "Anyone".';
+        toast('Ujian sambungan Google Drive selesai.');
+      } catch (e) {
+        if (statusEl) statusEl.textContent = 'Gagal menghubungi URL Apps Script. Semak semula pautan.';
+        toast('Gagal menguji sambungan Google Drive.');
+      }
+    }
+
+    function muatTurunBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        tetapan,
+        rekodRPH,
+        sesiBuku,
+        slotCal,
+        taburanMingguKKQ,
+        rankingPrestasiKKQ,
+        tarikhMulaSesiKKQ
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_KKQ_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Fail sandaran (.json) berjaya dimuat turun.');
+    }
+
+    function restoreBackup(input) {
+      const file = input?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(String(ev.target?.result || '{}'));
+          if (data.tetapan) { tetapan = { ...tetapan, ...data.tetapan }; localStorage.setItem(KUNCI_TETAPAN, JSON.stringify(tetapan)); }
+          if (Array.isArray(data.rekodRPH)) { rekodRPH = data.rekodRPH; localStorage.setItem(KUNCI_RPH, JSON.stringify(rekodRPH)); }
+          if (Array.isArray(data.sesiBuku)) { sesiBuku = data.sesiBuku; localStorage.setItem(KUNCI_BUKU, JSON.stringify(sesiBuku)); }
+          if (Array.isArray(data.slotCal)) { slotCal = data.slotCal; localStorage.setItem(KUNCI_CAL, JSON.stringify(slotCal)); }
+          if (data.taburanMingguKKQ) { taburanMingguKKQ = data.taburanMingguKKQ; localStorage.setItem(KUNCI_TABURAN_MINGGU, JSON.stringify(taburanMingguKKQ)); }
+          if (Array.isArray(data.rankingPrestasiKKQ)) { rankingPrestasiKKQ = data.rankingPrestasiKKQ; localStorage.setItem(KUNCI_RANKING_KKQ, JSON.stringify(rankingPrestasiKKQ)); }
+          if (typeof data.tarikhMulaSesiKKQ === 'string') { tarikhMulaSesiKKQ = data.tarikhMulaSesiKKQ; localStorage.setItem(KUNCI_MULA_SESI, tarikhMulaSesiKKQ); }
+          paparTetapan();
+          renderRekodRPH();
+          paparRankingPrestasiKKQ();
+          toast('Sandaran data KKQ berjaya dipulihkan.');
+        } catch (e) {
+          toast('Fail sandaran tidak sah.');
+        }
+      };
+      reader.readAsText(file);
     }
   </script>
 </body>
