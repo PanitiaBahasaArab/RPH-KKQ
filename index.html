@@ -32,6 +32,17 @@
       font-family: 'Amiri', 'Traditional Arabic', 'Geeza Pro', 'Simplified Arabic', serif !important;
       line-height: 1.75;
     }
+    #jadual-rph-utama th,
+    #jadual-rph-utama td {
+      vertical-align: top;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    #jadual-rph-utama th {
+      white-space: nowrap;
+      text-align: right;
+    }
     @keyframes slideUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -81,6 +92,8 @@
             <option value="1">Tingkatan 1 (HSP KKQ)</option>
             <option value="2">Tingkatan 2 (HSP KKQ)</option>
             <option value="3">Tingkatan 3 (HSP KKQ)</option>
+            <option value="4">Tingkatan 4 (HSP KKQ)</option>
+            <option value="5">Tingkatan 5 (HSP KKQ)</option>
           </select>
         </div>
 
@@ -136,18 +149,18 @@
             </div>
 
             <!-- Minggu & Tarikh -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div class="flex flex-col justify-end">
                 <label for="sel-minggu" class="block text-xs font-bold text-slate-700 mb-1">Minggu RPT</label>
-                <select id="sel-minggu" onchange="pilihMingguRPT()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold"></select>
+                <select id="sel-minggu" onchange="pilihMingguRPT()" class="w-full h-[38px] px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold"></select>
               </div>
-              <div>
+              <div class="flex flex-col justify-end">
                 <label for="in-tarikh" class="block text-xs font-bold text-slate-700 mb-1">Tarikh</label>
-                <input type="date" id="in-tarikh" oninput="kemaskiniHariDariTarikh(); kemaskiniPratonton();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+                <input type="date" id="in-tarikh" oninput="kemaskiniHariDariTarikh(); kemaskiniPratonton();" class="w-full h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
               </div>
-              <div>
+              <div class="flex flex-col justify-end">
                 <label for="sel-hari" class="block text-xs font-bold text-slate-700 mb-1">Hari</label>
-                <select id="sel-hari" onchange="kemaskiniPratonton()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
+                <select id="sel-hari" onchange="kemaskiniPratonton()" class="w-full h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
                   <option value="Isnin">Isnin</option>
                   <option value="Selasa">Selasa</option>
                   <option value="Rabu">Rabu</option>
@@ -157,13 +170,33 @@
                   <option value="Ahad">Ahad</option>
                 </select>
               </div>
-              <div>
+              <div class="flex flex-col justify-end">
                 <label for="in-masa" class="block text-xs font-bold text-slate-700 mb-1">Masa</label>
-                <input type="text" id="in-masa" value="2.00 - 3.30 petang" oninput="kemaskiniPratonton()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+                <input type="text" id="in-masa" value="2.00 - 3.30 petang" oninput="formatMasaPetang(this); kemaskiniPratonton();" class="w-full h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
               </div>
-              <div class="sm:col-span-2">
+              <div class="sm:col-span-2 flex flex-col justify-end">
                 <label for="in-kelas" class="block text-xs font-bold text-slate-700 mb-1">Kelas / Kumpulan KKQ</label>
-                <input type="text" id="in-kelas" value="1 Alfarabi" oninput="kemaskiniPratonton()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+                <input type="text" id="in-kelas" value="1 Alfarabi" oninput="kemaskiniPratonton()" class="w-full h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+              </div>
+            </div>
+
+            <!-- Bidang & Topik HSP -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 items-end">
+              <div class="sm:col-span-2 flex flex-col justify-end">
+                <label for="sel-tajuk-rph" class="block text-xs font-bold text-emerald-950 mb-1">Pilih Tajuk (Daripada Semua Bidang HSP)</label>
+                <select id="sel-tajuk-rph" onchange="pilihTajukDariDropdownHSP()" class="w-full h-[38px] px-3 py-2 rounded-xl border border-emerald-400 bg-white text-xs font-bold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              </div>
+              <div class="flex flex-col justify-end">
+                <label for="sel-bidang" class="block text-xs font-bold text-emerald-950 mb-1">Bidang Pembelajaran</label>
+                <select id="sel-bidang" onchange="tapisTopikHSP(true)" class="w-full h-[38px] px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold"></select>
+              </div>
+              <div class="flex flex-col justify-end">
+                <label for="sel-topik" class="block text-xs font-bold text-emerald-950 mb-1">Tajuk / Kod HSP</label>
+                <select id="sel-topik" onchange="janaDrafRPHAutomatik(false)" class="w-full h-[38px] px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold"></select>
+              </div>
+              <div class="sm:col-span-2 flex flex-col justify-end">
+                <label for="in-tajuk-rph" class="block text-xs font-bold text-emerald-950 mb-1">Tajuk RPH (Dipilih / Boleh Sunting)</label>
+                <input type="text" id="in-tajuk-rph" oninput="kemaskiniPratonton()" placeholder="Pilih tajuk HSP di atas atau taip tajuk RPH tersuai..." class="w-full h-[42px] px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm font-bold text-slate-900 text-right rtl-arabic focus:outline-none focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
@@ -268,56 +301,56 @@
             <!-- Baris Maklumat Minggu, Hari, Tarikh, Masa & Kelas (Menyokong Mod Jawi & Mod Melayu; Header Tidak Diubah) -->
             <table id="jadual-rph-meta" class="w-full table-fixed border-collapse border border-slate-400 border-b-0 text-xs" dir="rtl">
               <colgroup>
-                <col class="w-[28%]">
-                <col class="w-[14%]">
+                <col class="w-[26%]">
+                <col class="w-[16%]">
                 <col class="w-[19%]">
-                <col class="w-[21%]">
-                <col class="w-[18%]">
+                <col class="w-[23%]">
+                <col class="w-[16%]">
               </colgroup>
               <tbody>
                 <tr class="bg-slate-50">
-                  <td class="p-2 bg-slate-100 border-l border-slate-400 font-bold text-slate-900 text-right"><strong id="lbl-meta-minggu">ميڠݢو:</strong> <span id="out-minggu" class="rtl-arabic">١</span></td>
-                  <td class="p-2 border-l border-slate-400 text-right"><strong id="lbl-meta-hari">هاري:</strong> <span id="out-hari" class="rtl-arabic">إثنين</span></td>
-                  <td class="p-2 border-l border-slate-400 text-right"><strong id="lbl-meta-tarikh">تاريخ:</strong> <span id="out-tarikh" class="rtl-arabic">-</span></td>
-                  <td class="p-2 border-l border-slate-400 text-right"><strong id="lbl-meta-masa">ماس:</strong> <span id="out-masa" class="rtl-arabic">-</span></td>
-              <td class="p-2 text-right"><strong id="lbl-meta-kelas">کلس:</strong> <span id="out-kelas" class="rtl-arabic">-</span></td>
+                  <td class="p-2.5 bg-slate-100 border-l border-slate-400 font-bold text-slate-900 text-right whitespace-nowrap" dir="rtl"><strong id="lbl-meta-minggu" class="rtl-arabic">ميڠݢو:</strong> <span id="out-minggu" class="rtl-arabic">١</span></td>
+                  <td class="px-2.5 py-2 border-l border-slate-400 text-right whitespace-nowrap" dir="rtl"><strong id="lbl-meta-hari" class="rtl-arabic">هاري:</strong> <span id="out-hari" class="font-semibold text-slate-900 rtl-arabic" dir="rtl">إثنين</span></td>
+                  <td class="px-2 py-2 border-l border-slate-400 text-right whitespace-nowrap" dir="rtl"><strong id="lbl-meta-tarikh" class="rtl-arabic">تاريخ:</strong> <span id="out-tarikh" class="font-semibold text-slate-900 tabular-nums text-[11px]" dir="ltr">-</span></td>
+                  <td class="px-2 py-2 border-l border-slate-400 text-right whitespace-nowrap" dir="rtl"><strong id="lbl-meta-masa" class="rtl-arabic">ماس:</strong> <span id="out-masa" class="font-semibold text-slate-900 tabular-nums text-[11px]" dir="ltr">2.00 - 3.30 petang</span></td>
+                  <td class="p-2 text-right whitespace-nowrap" dir="rtl"><strong id="lbl-meta-kelas" class="rtl-arabic">کلس:</strong> <span id="out-kelas" class="font-semibold text-slate-900" dir="ltr">-</span></td>
                 </tr>
               </tbody>
             </table>
 
             <table id="jadual-rph-utama" class="w-full table-fixed border-collapse border border-slate-400 text-xs sm:text-sm" dir="rtl">
               <colgroup>
-                <col class="w-[28%]">
-                <col class="w-[72%]">
+                <col class="w-[26%]">
+                <col class="w-[74%]">
               </colgroup>
               <tbody>
                 <tr>
-                  <th id="th-rph-bidang" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">بيدڠ ڤمبلاجرن</th>
-                  <td id="out-bidang" contenteditable="true" onblur="segerakSuntinganRPH('bidang')" class="border border-slate-400 p-2.5 font-bold text-emerald-950 outline-none text-right rtl-arabic"></td>
+                  <th id="th-rph-bidang" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">بيدڠ ڤمبلاجرن</th>
+                  <td id="out-bidang" contenteditable="true" onblur="segerakSuntinganRPH('bidang')" class="border border-slate-400 px-3.5 py-2.5 font-bold text-emerald-950 outline-none text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-topik" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">تاجوق</th>
-                  <td id="out-topik" contenteditable="true" onblur="segerakSuntinganRPH('topik')" class="border border-slate-400 p-2.5 font-bold outline-none text-right rtl-arabic"></td>
+                  <th id="th-rph-topik" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">تاجوق</th>
+                  <td id="out-topik" contenteditable="true" onblur="segerakSuntinganRPH('topik')" class="border border-slate-400 px-3.5 py-2.5 font-bold outline-none text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-hasil" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">اوبجيكتيف ڤمبلاجرن</th>
-                  <td id="out-hasil" contenteditable="true" onblur="segerakSuntinganRPH('hasil')" class="border border-slate-400 p-2.5 leading-relaxed outline-none text-right rtl-arabic"></td>
+                  <th id="th-rph-hasil" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">اوبجيكتيف ڤمبلاجرن</th>
+                  <td id="out-hasil" contenteditable="true" onblur="segerakSuntinganRPH('hasil')" class="border border-slate-400 px-3.5 py-2.5 leading-relaxed outline-none text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-aktiviti" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">اكتيويتي</th>
-                  <td id="out-aktiviti" contenteditable="true" onblur="segerakSuntinganRPH('aktiviti')" class="border border-slate-400 p-2.5 leading-relaxed outline-none text-right rtl-arabic"></td>
+                  <th id="th-rph-aktiviti" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">اکتيۏيتي</th>
+                  <td id="out-aktiviti" contenteditable="true" onblur="segerakSuntinganRPH('aktiviti')" class="border border-slate-400 px-3.5 py-2.5 leading-relaxed outline-none text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-karakter" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">كاركتر / EMK</th>
-                  <td id="out-karakter-emk" contenteditable="true" onblur="segerakSuntinganRPH('karakter_emk')" class="border border-slate-400 p-2.5 leading-relaxed outline-none text-xs text-right rtl-arabic"></td>
+                  <th id="th-rph-karakter" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">كاركتر / EMK</th>
+                  <td id="out-karakter-emk" contenteditable="true" onblur="segerakSuntinganRPH('karakter_emk')" class="border border-slate-400 px-3.5 py-2.5 leading-relaxed outline-none text-xs text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-pbd" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">ڤنتكسيرن (PBD)</th>
-                  <td id="out-pbd" contenteditable="true" onblur="segerakSuntinganRPH('pbd')" class="border border-slate-400 p-2.5 leading-relaxed outline-none text-xs font-semibold text-sky-950 text-right rtl-arabic"></td>
+                  <th id="th-rph-pbd" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">ڤنتكسيرن (PBD)</th>
+                  <td id="out-pbd" contenteditable="true" onblur="segerakSuntinganRPH('pbd')" class="border border-slate-400 px-3.5 py-2.5 leading-relaxed outline-none text-xs font-semibold text-sky-950 text-right rtl-arabic align-top"></td>
                 </tr>
                 <tr>
-                  <th id="th-rph-refleksi" class="bg-slate-100 border border-slate-400 p-2.5 text-right font-bold">رفليكسي</th>
-                  <td id="out-refleksi" contenteditable="true" onblur="segerakSuntinganRPH('refleksi')" class="border border-slate-400 p-2.5 leading-relaxed outline-none text-right rtl-arabic"></td>
+                  <th id="th-rph-refleksi" class="bg-slate-100 border border-slate-400 px-3 py-2.5 text-right font-bold align-top">ريفليکسي</th>
+                  <td id="out-refleksi" contenteditable="true" onblur="segerakSuntinganRPH('refleksi')" class="border border-slate-400 px-3.5 py-2.5 leading-relaxed outline-none text-right rtl-arabic align-top"></td>
                 </tr>
               </tbody>
             </table>
@@ -634,6 +667,8 @@
                   <option value="1">Tingkatan 1</option>
                   <option value="2">Tingkatan 2</option>
                   <option value="3">Tingkatan 3</option>
+                  <option value="4">Tingkatan 4</option>
+                  <option value="5">Tingkatan 5</option>
                 </select>
                 <input type="text" id="in-cal-kelas" value="1 Alfarabi" placeholder="Kelas" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
               </div>
@@ -698,6 +733,10 @@
     <!-- MODUL 5: PANGKALAN DATA HSP KKQ (TINGKATAN 1 - 3)         -->
     <!-- ========================================================= -->
     <section id="modul-pangkalan" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs text-slate-600 font-semibold">Klik <strong>✏️ Sunting Kad</strong> pada mana-mana kad bidang untuk mengemas kini label Jawi &amp; Bahasa Melayu.</p>
+        <button type="button" onclick="resetKadBidangKKQ()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">↺ Reset Kad Asal</button>
+      </div>
       <div id="kad-bidang-kkq" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
@@ -709,6 +748,7 @@
             </div>
           </div>
           <input type="text" id="cari-hsp" oninput="paparJadualHSP(); paparJadualTaburanMingguKKQ();" placeholder="Cari tajuk, surah, hukum, minggu..." class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm">
+          <button type="button" onclick="bukaModalEditTopikHSPKKQ(-1)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">+ Tambah HSP</button>
         </div>
 
         <!-- SUB-PANEL 1: KANDUNGAN HSP -->
@@ -730,8 +770,14 @@
         <!-- SUB-PANEL 2: TABURAN MINGGU (BOLEH SUNTING) -->
         <div id="panel-pangkalan-minggu" class="hidden space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs text-slate-600 font-semibold">Sunting agihan Bidang, Tajuk HSP &amp; Catatan bagi setiap minggu (Minggu 1 – 43). Perubahan disimpan automatik.</p>
+            <p class="text-xs text-slate-600 font-semibold">Sunting agihan Bidang, Tajuk HSP &amp; Catatan bagi setiap minggu. Perubahan disimpan automatik.</p>
             <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex items-center gap-1 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
+                <label for="in-jumlah-minggu-kkq" class="text-[11px] font-extrabold text-amber-950 whitespace-nowrap">Jumlah Minggu:</label>
+                <input id="in-jumlah-minggu-kkq" type="number" min="1" max="60" value="43" onchange="tetapkanJumlahMingguKKQ(this.value)" class="w-14 px-1.5 py-0.5 rounded-lg border border-amber-300 bg-white text-xs font-extrabold text-center text-slate-900">
+                <button type="button" onclick="tambahMingguKKQ()" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">+ Minggu</button>
+                <button type="button" onclick="kurangMingguKKQ()" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-extrabold cursor-pointer">- Akhir</button>
+              </div>
               <div class="inline-flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-xl border border-emerald-200">
                 <span class="text-[11px] font-extrabold text-emerald-950">⬇️ Muat Turun:</span>
                 <button type="button" onclick="eksportTaburanMingguKKQKeWord()" class="px-2 py-0.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-950 text-[11px] font-extrabold cursor-pointer">📝 Word</button>
@@ -745,11 +791,11 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 bg-slate-100 text-slate-700 font-extrabold">
                 <tr>
-                  <th class="py-2.5 px-3 whitespace-nowrap">Minggu</th>
-                  <th class="py-2.5 px-3">Bidang</th>
-                  <th class="py-2.5 px-3">Tajuk / Kod HSP</th>
-                  <th class="py-2.5 px-3">Catatan / Fokus</th>
-                  <th class="py-2.5 px-3 text-center whitespace-nowrap">Tindakan</th>
+                  <th class="py-2.5 px-3 whitespace-nowrap">ميڠݢو</th>
+                  <th class="py-2.5 px-3 text-right rtl-arabic">بيدڠ</th>
+                  <th class="py-2.5 px-3 text-right rtl-arabic">تاجوق / كود HSP</th>
+                  <th class="py-2.5 px-3 text-right rtl-arabic">چاتتن / فوكوس</th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap">تيندقن</th>
                 </tr>
               </thead>
               <tbody id="badan-jadual-taburan-minggu" class="divide-y divide-slate-200 bg-white"></tbody>
@@ -975,41 +1021,90 @@
           <label for="edit-kad-topik-bm" class="block text-xs font-bold text-slate-700 mb-1">Nama Bidang / Topik (Bahasa Melayu)</label>
           <input type="text" id="edit-kad-topik-bm" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
-  <!-- MODAL TAMBAH REKOD PRESTASI PELAJAR KKQ -->
-  <div id="modal-prestasi-kkq" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-indigo-200 overflow-hidden">
-      <div class="bg-gradient-to-r from-indigo-700 to-teal-600 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold">Rekod Prestasi Pelajar KKQ</h3>
-          <p class="text-xs text-indigo-50">Tambah skor &amp; status keaktifan murid</p>
-        </div>
-        <button type="button" onclick="tutupModalTambahPrestasiKKQ()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold cursor-pointer">✕</button>
-      </div>
-      <form onsubmit="simpanModalPrestasiKKQ(event)" class="p-6 space-y-3.5">
-        <div>
-          <label for="in-prestasi-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama Pelajar</label>
-          <input type="text" id="in-prestasi-nama" required placeholder="Contoh: Ahmad bin Ali" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="in-prestasi-kelas" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
-            <input type="text" id="in-prestasi-kelas" value="1 Alfarabi" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
-          </div>
-          <div>
-            <label for="in-prestasi-peratus" class="block text-xs font-bold text-slate-700 mb-1">Skor (%)</label>
-            <input type="number" id="in-prestasi-peratus" min="0" max="100" value="80" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
-          </div>
-        </div>
-        <div>
-          <label for="sel-prestasi-aktif" class="block text-xs font-bold text-slate-700 mb-1">Status Keaktifan</label>
-          <select id="sel-prestasi-aktif" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
-            <option value="aktif">✅ Aktif</option>
-            <option value="tidak_aktif">⏸️ Tidak Aktif</option>
-          </select>
-        </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
-          <button type="button" onclick="tutupModalTambahPrestasiKKQ()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">Simpan Rekod</button>
+          <button type="button" onclick="tutupModalEditKadTopikKKQ()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Simpan Kad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT TOPIK HSP KKQ -->
+  <div id="modal-edit-topik-hsp-kkq" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-gradient-to-r from-amber-600 to-emerald-700 text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold leading-tight">Sunting Topik HSP KKQ</h3>
+          <p class="text-[11px] sm:text-xs text-amber-50 mt-0.5">Kemas kini kod, tajuk, hasil pembelajaran &amp; aktiviti HSP (BM &amp; Jawi)</p>
+        </div>
+        <button type="button" onclick="tutupModalEditTopikHSPKKQ()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+      <form onsubmit="simpanModalEditTopikHSPKKQ(event)" class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+        <input type="hidden" id="edit-hsp-kkq-idx">
+
+        <!-- Maklumat Asas: Bidang & Kod -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="sm:col-span-2">
+            <label for="edit-hsp-kkq-bidang" class="block text-xs font-bold text-slate-700 mb-1">Bidang Pembelajaran</label>
+            <select id="edit-hsp-kkq-bidang" onchange="kemaskiniPratontonJawiModalHSPKKQ()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+          <div>
+            <label for="edit-hsp-kkq-kod" class="block text-xs font-bold text-slate-700 mb-1">Kod HSP</label>
+            <input type="text" id="edit-hsp-kkq-kod" required oninput="kemaskiniPratontonJawiModalHSPKKQ()" placeholder="cth: 1.1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <!-- Tajuk / Skop -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2.5">
+          <div>
+            <label for="edit-hsp-kkq-tajuk" class="block text-xs font-bold text-slate-800 mb-1">Tajuk / Skop (BM)</label>
+            <input type="text" id="edit-hsp-kkq-tajuk" required oninput="kemaskiniPratontonJawiModalHSPKKQ()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <label for="edit-hsp-kkq-tajuk-jawi" class="text-[11px] font-extrabold text-emerald-900">Tulisan Jawi Tajuk (Boleh Diedit)</label>
+              <button type="button" onclick="janaSemulaJawiSatuMedan('tajuk')" class="px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[10px] font-extrabold cursor-pointer">↺ Auto-Jawi</button>
+            </div>
+            <input type="text" id="edit-hsp-kkq-tajuk-jawi" placeholder="Tulisan Jawi tajuk..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white rtl-arabic text-base font-bold text-emerald-950 text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <!-- Hasil Pembelajaran -->
+        <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200/80 space-y-2.5">
+          <div>
+            <label for="edit-hsp-kkq-hasil" class="block text-xs font-bold text-slate-800 mb-1">Hasil Pembelajaran (BM)</label>
+            <textarea id="edit-hsp-kkq-hasil" rows="2" required oninput="kemaskiniPratontonJawiModalHSPKKQ()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <label for="edit-hsp-kkq-hasil-jawi" class="text-[11px] font-extrabold text-sky-900">Hasil Pembelajaran Jawi (Boleh Diedit)</label>
+              <button type="button" onclick="janaSemulaJawiSatuMedan('hasil')" class="px-2 py-0.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-[10px] font-extrabold cursor-pointer">↺ Auto-Jawi</button>
+            </div>
+            <textarea id="edit-hsp-kkq-hasil-jawi" rows="2" placeholder="Tulisan Jawi hasil pembelajaran..." class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white rtl-arabic text-sm sm:text-base font-bold text-slate-900 text-right focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Cadangan Aktiviti -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80 space-y-2.5">
+          <div>
+            <label for="edit-hsp-kkq-aktiviti" class="block text-xs font-bold text-slate-800 mb-1">Cadangan Aktiviti (BM)</label>
+            <textarea id="edit-hsp-kkq-aktiviti" rows="3" oninput="kemaskiniPratontonJawiModalHSPKKQ()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <label for="edit-hsp-kkq-aktiviti-jawi" class="text-[11px] font-extrabold text-amber-900">Aktiviti Jawi (Boleh Diedit)</label>
+              <button type="button" onclick="janaSemulaJawiSatuMedan('aktiviti')" class="px-2 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold cursor-pointer">↺ Auto-Jawi</button>
+            </div>
+            <textarea id="edit-hsp-kkq-aktiviti-jawi" rows="3" placeholder="Tulisan Jawi aktiviti..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white rtl-arabic text-sm sm:text-base font-bold text-slate-900 text-right focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200">
+          <button type="button" id="btn-padam-hsp-kkq" onclick="padamTopikHSPKKQ()" class="hidden px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold cursor-pointer">🗑️ Padam Topik</button>
+          <div class="flex justify-end gap-2 ml-auto">
+            <button type="button" onclick="tutupModalEditTopikHSPKKQ()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm cursor-pointer">Simpan HSP</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1023,7 +1118,7 @@
       { id: 'qiraat', nama: "Qiraat As-Sab'u", jawi: 'قراءات السبع', warna: 'from-amber-600 to-orange-600', badge: 'bg-amber-100 text-amber-950 border-amber-200' },
       { id: 'tarannum', nama: 'Tarannum', jawi: 'ترنم القرءان', warna: 'from-fuchsia-600 to-pink-600', badge: 'bg-pink-100 text-pink-900 border-pink-200' }
     ];
-
+    const BIDANG_KKQ_ASAL = BIDANG_KKQ.map(b => ({ ...b }));
     const DATA_HSP_KKQ = {
       1: [
         { bidang: 'tajwid', kod: '1.1', tajuk: 'Hukum Nun Sakinah dan Tanwin', hasil: 'Menyatakan pengertian, contoh dan hukum bacaan Izhar Halqi, Idgham Maal Ghunnah, Idgham Bila Ghunnah, Ikhfa Haqiqi, Iqlab dan Izhar Mutlaq.', aktiviti: '1. Perbincangan pengertian & contoh.\n2. Mengeluarkan hukum daripada Surah As-Sajdah.\n3. Talaqqi dan musyafahah.' },
@@ -1051,43 +1146,91 @@
         { bidang: 'tajwid', kod: '1.2', tajuk: 'Tajwid Al-Azan dan Al-Iqamah', hasil: 'Menyebut & menghafaz lafaz azan dan iqamah serta mengenal pasti kesalahan tajwid yang sering berlaku.', aktiviti: '1. Penerangan hukum tajwid dalam azan.\n2. Amali melaungkan azan & iqamah dengan betul.' },
         { bidang: 'hafazan', kod: '2.1', tajuk: "Menghafaz Surah Al-Waqiah (96 Ayat)", hasil: "Menghafaz Surah Al-Waqiah ayat 1–96 mengikut pecahan (1–26, 27–40, 41–74, 75–96) dengan lancar & bertajwid.", aktiviti: '1. Mendengar bacaan contoh.\n2. Pengulangan & latih tubi kumpulan.\n3. Tasmik dan tashih.' },
         { bidang: 'hafazan', kod: '2.2', tajuk: 'Menghafaz Surah Nuh (28 Ayat)', hasil: 'Menghafaz Surah Nuh ayat 1–28 dengan bertajwid dan mengamalkan bacaannya dalam solat.', aktiviti: '1. Mendengar bacaan contoh.\n2. Tasmik & senarai semak.' },
-        { bidang: 'ulum', kod: '3.1-3.2', tajuk: 'Sejarah Penulisan Al-Quran & Mushaf Al-Imam', hasil: 'Menjelaskan sejarah penulisan zaman Rasulullah SAW, kelebihan Rasm Uthmani serta tahap peletakan titik & baris.', aktiviti: '1. Perbincangan & soal jawab.\n2. Rumusan kelebihan Rasm Uthmani.' },
-        { bidang: 'ulum', kod: '3.3', tajuk: 'Hikmah Nuzul Al-Quran & Asbab An-Nuzul', hasil: 'Menerangkan hikmah penurunan beransur-ansur, pengertian serta kepentingan ilmu Asbab An-Nuzul.', aktiviti: '1. Perbincangan kumpulan.\n2. Contoh peristiwa sebab turun ayat.' },
-        { bidang: 'ulum', kod: '3.4', tajuk: 'Pengenalan Ayat Makkiyah dan Madaniyah', hasil: 'Menyatakan takrif dan membezakan ciri-ciri ayat Makkiyah serta Madaniyah.', aktiviti: '1. Soal jawab & banding beza.\n2. Latihan pengelasan surah.' },
-        { bidang: 'qiraat', kod: '4.1', tajuk: 'Istilah Ilmu Qiraat', hasil: 'Menerangkan istilah Hadzf, Isbat, Idgham Kabir, Silah Mim Jamak, Saktah, Qasr, Tawassut, Isyba, Ha Kinayah, Ra Tarqiq & Badal.', aktiviti: '1. Latih tubi sebutan istilah.\n2. Kuiz & nota ringkas.' },
-        { bidang: 'qiraat', kod: '4.2', tajuk: 'Bacaan Qiraat Surah Al-Kafirun, An-Nasr & Al-Masad', hasil: 'Menentukan wajah bacaan imam & rawi pada kalimah terpilih dalam ketiga-tiga surah.', aktiviti: '1. Mendengar bacaan contoh.\n2. Talaqqi musyafahah & pembelajaran rakan sebaya.' },
-        { bidang: 'tarannum', kod: '5.1', tajuk: 'Tarannum Nahawand', hasil: 'Mengenali sejarah, sifat, peranan dan harakah Tarannum Nahawand serta menerapkannya dalam Surah Al-Waqiah & Nuh.', aktiviti: '1. Mendengar rakaman.\n2. Bacaan beramai-ramai & bergilir.' },
-        { bidang: 'tarannum', kod: '5.2-5.3', tajuk: 'Tarannum Rast & Gabungan (Bayyati, Nahawand, Rast)', hasil: 'Mengenali sifat & harakah Tarannum Rast serta menggabungkan ketiga-tiga lagu dalam Surah Al-Waqiah dan Nuh.', aktiviti: '1. Membuat carta aliran lagu.\n2. Amali bacaan gabungan tarannum.' }
+        { bidang: 'tarannum', kod: '5.1', tajuk: 'Tarannum Nahawand', hasil: 'Mengenali sejarah, sifat, peranan dan harakah Tarannum Nahawand serta menerapkannya dalam Surah Al-Waqiah & Nuh.', aktiviti: '1. Mendengar rakaman.\n2. Bacaan beramai-ramai & bergilir.' }
       ],
-      3: [
-        { bidang: 'tajwid', kod: '1.1', tajuk: 'Mad Badal, Mad Iwadh, Mad Silah Qasirah & Mad Tamkin', hasil: 'Menyatakan takrif, contoh dan kadar bacaan 2 harakat serta membezakannya.', aktiviti: '1. Perbincangan & contoh daripada Surah Al-Jumuah dan As-Saff.\n2. Talaqqi musyafahah.' },
-        { bidang: 'tajwid', kod: '1.2', tajuk: 'Mad Tabii Harfi, Mad Farq & Mad Lazim (Kalimi & Harfi)', hasil: 'Menyatakan takrif, contoh (حَيَّ طَهُرَ، آلذَّكَرَيْنِ، الضَّالِّينَ، الم، ق) dan kadar bacaan 2 atau 6 harakat.', aktiviti: '1. Perbincangan & perbandingan.\n2. Mengeluarkan hukum daripada ayat Al-Quran.' },
-        { bidang: 'hafazan', kod: '2.1', tajuk: 'Menghafaz Surah As-Saff (Ayat 1–14)', hasil: 'Menghafaz Surah As-Saff ayat 1–14 dengan lancar dan bertajwid.', aktiviti: '1. Mendengar bacaan contoh.\n2. Tashih kumpulan & tasmik.' },
-        { bidang: 'hafazan', kod: '2.2', tajuk: "Menghafaz Surah Al-Jumu'ah (Ayat 1–11)", hasil: "Menghafaz Surah Al-Jumu'ah ayat 1–11 dengan lancar dan bertajwid serta membacanya dalam solat.", aktiviti: '1. Mendengar bacaan contoh.\n2. Tasmik & senarai semak.' },
-        { bidang: 'ulum', kod: '3.1-3.3', tajuk: 'Makna Surah, Penamaan & Pembahagian Surah (At-Tiwal, Al-Miun, Al-Matsani, Al-Mufassal)', hasil: 'Menyatakan pengertian surah, jumlah 114 surah dan 4 bahagian utama surah.', aktiviti: '1. Kerja kumpulan & pembinaan carta.\n2. Soal jawab.' },
-        { bidang: 'ulum', kod: '3.4-3.6', tajuk: 'Tartib As-Suwar, Hikmah Taswir & Bilangan Ayat (6236)', hasil: 'Menjelaskan 3 pendapat ulama tentang susunan surah, hikmah pembahagian serta rumusan bilangan ayat Al-Quran.', aktiviti: '1. Perbincangan kumpulan.\n2. Kesimpulan & penilaian.' },
-        { bidang: 'qiraat', kod: '4.1-4.4', tajuk: "Bacaan Qiraat Surah Al-Fil, Quraisy, Al-Ma'un & Al-Kauthar", hasil: 'Membaca kalimah terpilih mengikut wajah imam & rawi (Idgham Kabir, Silah Mim Jamak, Ra Tarqiq, Imalah, Badal).', aktiviti: '1. Bacaan contoh guru.\n2. Talaqqi musyafahah individu & kumpulan.' },
-        { bidang: 'tarannum', kod: '5.1', tajuk: 'Tarannum Hijaz', hasil: 'Mengenali sejarah, sifat, peranan dan harakah Tarannum Hijaz serta menerapkannya pada Surah As-Saff & Al-Jumuah.', aktiviti: '1. Penerangan & contoh bacaan.\n2. Latih tubi melagukan ayat.' },
-        { bidang: 'tarannum', kod: '5.2-5.4', tajuk: 'Tarannum Soba & Tarannum Bersaingan (Hijaz/Soba)', hasil: 'Mengenali sejarah, sifat & harakah Tarannum Soba serta tarannum yang boleh diwasalkan bersama Hijaz & Soba.', aktiviti: '1. Mendengar contoh kaset/audio.\n2. Latih tubi penyesuaian harakah.' },
-        { bidang: 'tarannum', kod: '5.5-5.7', tajuk: 'Gabungan & Ulangkaji Tarannum (Bayyati, Husaini, Nahawand, Rast, Hijaz, Soba)', hasil: 'Menggabungkan lagu-lagu yang dipelajari secara teratur dalam bacaan Surah As-Saff dan Al-Jumuah.', aktiviti: '1. Persembahan bacaan gabungan tarannum.' }
-      ]
+      3: [],
+      4: [],
+      5: []
     };
 
-    const KUNCI_TETAPAN = 'kkq_tetapan_v1';
-    const KUNCI_RPH = 'kkq_rekod_rph_v1';
-    const KUNCI_BUKU = 'kkq_rekod_buku_v1';
-    const KUNCI_CAL = 'kkq_calendar_v1';
-    const KUNCI_TABURAN_MINGGU = 'kkq_taburan_minggu_v1';
-    const KUNCI_RANKING_KKQ = 'kkq_ranking_prestasi_v1';
-    const KUNCI_MULA_SESI = 'kkq_tarikh_mula_sesi_v1';
+    function janaTaburanMingguAsal(tingkatan, jumlahMinggu = 43) {
+      const senaraiHSP = DATA_HSP_KKQ[tingkatan] || DATA_HSP_KKQ[1] || [];
+      const had = Math.min(60, Math.max(1, parseInt(jumlahMinggu, 10) || 43));
+      return Array.from({ length: had }, (_, idx) => {
+        const noMinggu = idx + 1;
+        const hsp = senaraiHSP[idx % senaraiHSP.length] || { bidang: 'tajwid', kod: '', tajuk: '' };
+        let catatan = 'PdPc & Tasmik';
+        if (noMinggu === 1) catatan = 'Orientasi & Taklimat KKQ';
+        else if (noMinggu >= 18 && noMinggu <= 19) catatan = 'Peperiksaan Pertengahan Tahun';
+        else if (noMinggu === had) catatan = 'Rumusan & Khatam Tasmik';
+        return {
+          minggu: noMinggu,
+          bidang: hsp.bidang || 'tajwid',
+          kod: hsp.kod || '',
+          catatan
+        };
+      });
+    }
 
-    let tarikhMulaSesiKKQ = '';
-    let rankingPrestasiKKQ = [];
-    let tapisRankingKKQAktif = 'semua';
-    let skorPeratusKuizTerakhir = 0;
+    function tetapkanJumlahMingguKKQ(nilai) {
+      const sasaran = Math.min(60, Math.max(1, parseInt(nilai, 10) || 43));
+      const senarai = dapatkanTaburanMingguAktif();
+      const senaraiHSP = DATA_HSP_KKQ[tingkatanAktif] || DATA_HSP_KKQ[1] || [];
 
-    let taburanMingguKKQ = {};
-    let tingkatanAktif = 1;
+      if (sasaran > senarai.length) {
+        for (let m = senarai.length + 1; m <= sasaran; m++) {
+          const hsp = senaraiHSP[(m - 1) % senaraiHSP.length] || { bidang: 'tajwid', kod: '' };
+          senarai.push({
+            minggu: m,
+            bidang: hsp.bidang || 'tajwid',
+            kod: hsp.kod || '',
+            catatan: 'PdPc & Tasmik'
+          });
+        }
+      } else if (sasaran < senarai.length) {
+        senarai.splice(sasaran);
+      }
+
+      simpanTaburanMingguStorage();
+      segerakInputJumlahMingguKKQ();
+      paparJadualTaburanMingguKKQ();
+      isiDropdownRPH();
+      toast(`Bilangan minggu Tingkatan ${tingkatanAktif} ditetapkan kepada ${senarai.length} minggu.`);
+    }
+
+    function tambahMingguKKQ() {
+      const senarai = dapatkanTaburanMingguAktif();
+      tetapkanJumlahMingguKKQ(senarai.length + 1);
+    }
+
+    function kurangMingguKKQ() {
+      const senarai = dapatkanTaburanMingguAktif();
+      if (senarai.length <= 1) {
+        toast('Sekurang-kurangnya 1 minggu mesti dikekalkan.');
+        return;
+      }
+      tetapkanJumlahMingguKKQ(senarai.length - 1);
+    }
+
+    function segerakInputJumlahMingguKKQ() {
+      const inp = document.getElementById('in-jumlah-minggu-kkq');
+      if (inp) inp.value = String(dapatkanTaburanMingguAktif().length);
+    }
+
+    function dapatkanTaburanMingguAktif() {
+      const t = tingkatanAktif || 1;
+      if (!Array.isArray(taburanMingguKKQ[t]) || !taburanMingguKKQ[t].length) {
+        taburanMingguKKQ[t] = janaTaburanMingguAsal(t);
+      }
+      return taburanMingguKKQ[t];
+    }
+
+    function simpanTaburanMingguStorage() {
+      try {
+        localStorage.setItem(KUNCI_TABURAN_MINGGU, JSON.stringify(taburanMingguKKQ));
+      } catch (e) {}
+    }
+
     let tetapan = {
       namaDashboard: 'Dashboard Kelas Kemahiran Al-Quran (KKQ)',
       namaGuru: '',
@@ -1199,7 +1342,7 @@
       'objektif': 'اوبجيكتيف',
       'pembelajaran': 'ڤمبلاجرن',
       'pengajaran': 'ڤڠاجرن',
-      'aktiviti': 'اكتيويتي',
+      'aktiviti': 'اکتيۏيتي',
       'refleksi': 'رفليكسي',
       'tasmik': 'تسميع',
       'bimbingan': 'بيمبيڠن',
@@ -1214,58 +1357,231 @@
       'daripada': 'درڤد',
       'kepada': 'كڤد',
       'untuk': 'اونتوق',
-      'pada': 'ڤد',
-      'atau': 'اتاو',
-      'serta': 'سرتا',
-      'secara': 'سچارا',
-      'menyatakan': 'مڽاتاكن',
-      'pengertian': 'ڤڠرتين',
-      'contoh': 'چونتوه',
-      'perbincangan': 'ڤربينچڠن',
-      'latih tubi': 'لاتيه توبي',
-      'bacaan': 'باچاءن',
-      'betul': 'بتول',
-      'lancar': 'لنچر',
-      'bertajwid': 'برتجويد',
-      'menghafaz': 'مڠحفظ',
-      'mengenal': 'مڠنل',
-      'menerangkan': 'منرڠكن',
-      'membezakan': 'ممبيذاكن',
-      'mengeluarkan': 'مڠلواركن',
-      'berkumpulan': 'بركومڤولن',
-      'individu': 'اينديۏيدو',
-      'talaqqi': 'تلقي',
-      'musyafahah': 'مشافهه',
-      'tashih': 'تصحيح',
-      'sebutan': 'سبوتن',
-      'dengung': 'دڠوڠ',
-      'harakat': 'حركة',
-      'berjaya': 'برجاي',
-      'mencapai': 'منچاڤاي',
-      'diberi': 'دبري',
-      'lanjutan': 'لنجوتن',
-      'orang': 'اورڠ',
-      'bahasa': 'بهاس',
-      'nilai murni': 'نيلاي مورني',
-      'beradab': 'برادب',
-      'berakhlak': 'براخلاق',
-      'istiqamah': 'استقامة',
-      'berdaya tahan': 'برداي تاهن',
-      'amanah': 'امانة',
-      'kasih sayang': 'كاسيه سايڠ',
-      'fasih digital': 'فصيح ديجيتل'
     };
 
     const PETA_HURUF_JAWI = {
-      a: 'ا', b: 'ب', c: 'چ', d: 'د', e: 'ا', f: 'ف', g: 'ݢ', h: 'ه',
-      i: 'ي', j: 'ج', k: 'ك', l: 'ل', m: 'م', n: 'ن', o: 'و', p: 'ڤ',
-      q: 'ق', r: 'ر', s: 'س', t: 'ت', u: 'و', v: 'ۏ', w: 'و', x: 'كس',
-      y: 'ي', z: 'ز'
+      a: 'ا',
+      b: 'ب',
+      c: 'چ',
+      d: 'د',
+      e: 'ي',
+      f: 'ف',
+      g: 'ݢ',
+      h: 'ه',
+      i: 'ي',
+      j: 'ج',
+      k: 'ک',
+      l: 'ل',
+      m: 'م',
+      n: 'ن',
+      o: 'و',
+      p: 'ڤ',
+      q: 'ق',
+      r: 'ر',
+      s: 'س',
+      t: 'ت',
+      u: 'و',
+      v: 'ۏ',
+      w: 'و',
+      x: 'کس',
+      y: 'ي',
+      z: 'ز'
     };
 
-    function tukarAngkaKeJawi(teks) {
-      const peta = { '0': '٠', '1': '١', '2': '٢', '3': '٣', '4': '٤', '5': '٥', '6': '٦', '7': '٧', '8': '٨', '9': '٩' };
-      return String(teks || '').replace(/[0-9]/g, d => peta[d] || d);
+    function tukarAngkaKeJawi(teksAngka) {
+      const petaAngka = {
+        '0': '٠',
+        '1': '١',
+        '2': '٢',
+        '3': '٣',
+        '4': '٤',
+        '5': '٥',
+        '6': '٦',
+        '7': '٧',
+        '8': '٨',
+        '9': '٩'
+      };
+      return String(teksAngka || '').replace(/[0-9]/g, ch => petaAngka[ch] || ch);
+    }
+
+    function tutupModalEditKadTopikKKQ() {
+      const m = document.getElementById('modal-edit-kad-topik-kkq');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function bukaModalEditKadTopikKKQ(idBidang) {
+      const b = BIDANG_KKQ.find(x => x.id === idBidang);
+      if (!b) return;
+      document.getElementById('edit-kad-topik-id').value = b.id;
+      document.getElementById('edit-kad-topik-jawi').value = b.jawi || '';
+      document.getElementById('edit-kad-topik-bm').value = b.nama || '';
+      const m = document.getElementById('modal-edit-kad-topik-kkq');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function simpanModalEditKadTopikKKQ(event) {
+      event.preventDefault();
+      const idBidang = document.getElementById('edit-kad-topik-id')?.value || '';
+      const jawiBaru = (document.getElementById('edit-kad-topik-jawi')?.value || '').trim();
+      const namaBaru = (document.getElementById('edit-kad-topik-bm')?.value || '').trim();
+      const b = BIDANG_KKQ.find(x => x.id === idBidang);
+      if (!b || !namaBaru) return;
+
+      b.nama = namaBaru;
+      if (jawiBaru) b.jawi = jawiBaru;
+
+      try {
+        const raw = localStorage.getItem('kkq_bidang_custom_v1');
+        const custom = raw ? JSON.parse(raw) : {};
+        custom[idBidang] = { nama: b.nama, jawi: b.jawi };
+        localStorage.setItem('kkq_bidang_custom_v1', JSON.stringify(custom));
+      } catch (e) {}
+
+      tutupModalEditKadTopikKKQ();
+      isiDropdownRPH();
+      renderPangkalanHSP();
+      kemaskiniPratonton();
+      toast(`Kad "${b.nama}" berjaya dikemas kini!`);
+    }
+
+    function resetKadBidangKKQ() {
+      BIDANG_KKQ.forEach((b, i) => {
+        const asal = BIDANG_KKQ_ASAL[i];
+        if (asal) {
+          b.nama = asal.nama;
+          b.jawi = asal.jawi;
+        }
+      });
+      try {
+        localStorage.removeItem('kkq_bidang_custom_v1');
+      } catch (e) {}
+      isiDropdownRPH();
+      renderPangkalanHSP();
+      kemaskiniPratonton();
+      toast('Semua kad bidang dikembalikan ke asal.');
+    }
+
+    function bukaModalEditTopikHSPKKQ(idxAsal) {
+      const isBaru = idxAsal < 0;
+      if (!Array.isArray(DATA_HSP_KKQ[tingkatanAktif])) DATA_HSP_KKQ[tingkatanAktif] = [];
+      const senarai = DATA_HSP_KKQ[tingkatanAktif];
+      const item = isBaru
+        ? { bidang: document.getElementById('sel-bidang')?.value || 'tajwid', kod: '', tajuk: '', hasil: '', aktiviti: '' }
+        : (senarai[idxAsal] || senarai[0]);
+      if (!item) return;
+
+      document.getElementById('edit-hsp-kkq-idx').value = isBaru ? '-1' : String(idxAsal);
+      const selBidang = document.getElementById('edit-hsp-kkq-bidang');
+      if (selBidang) {
+        selBidang.innerHTML = BIDANG_KKQ.map(b => `<option value="${b.id}" ${b.id === item.bidang ? 'selected' : ''}>${b.nama} (${b.jawi})</option>`).join('');
+      }
+      document.getElementById('edit-hsp-kkq-kod').value = item.kod || '';
+      document.getElementById('edit-hsp-kkq-tajuk').value = item.tajuk || '';
+      document.getElementById('edit-hsp-kkq-hasil').value = item.hasil || '';
+      document.getElementById('edit-hsp-kkq-aktiviti').value = item.aktiviti || '';
+
+      const tajukJawiEl = document.getElementById('edit-hsp-kkq-tajuk-jawi');
+      const hasilJawiEl = document.getElementById('edit-hsp-kkq-hasil-jawi');
+      const aktJawiEl = document.getElementById('edit-hsp-kkq-aktiviti-jawi');
+
+      if (tajukJawiEl) tajukJawiEl.value = item.tajukJawi || (item.tajuk ? tukarKeJawi(item.tajuk) : '');
+      if (hasilJawiEl) hasilJawiEl.value = item.hasilJawi || (item.hasil ? tukarKeJawi(item.hasil) : '');
+      if (aktJawiEl) aktJawiEl.value = item.aktivitiJawi || (item.aktiviti ? item.aktiviti.split('\n').map(b => tukarKeJawi(b)).join('\n') : '');
+
+      const btnPadam = document.getElementById('btn-padam-hsp-kkq');
+      if (btnPadam) btnPadam.classList.toggle('hidden', isBaru);
+
+      const m = document.getElementById('modal-edit-topik-hsp-kkq');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function janaSemulaJawiSatuMedan(medan) {
+      if (medan === 'tajuk') {
+        const tajuk = (document.getElementById('edit-hsp-kkq-tajuk')?.value || '').trim();
+        const el = document.getElementById('edit-hsp-kkq-tajuk-jawi');
+        if (el) el.value = tajuk ? tukarKeJawi(tajuk) : '';
+      } else if (medan === 'hasil') {
+        const hasil = (document.getElementById('edit-hsp-kkq-hasil')?.value || '').trim();
+        const el = document.getElementById('edit-hsp-kkq-hasil-jawi');
+        if (el) el.value = hasil ? tukarKeJawi(hasil) : '';
+      } else if (medan === 'aktiviti') {
+        const aktiviti = (document.getElementById('edit-hsp-kkq-aktiviti')?.value || '').trim();
+        const el = document.getElementById('edit-hsp-kkq-aktiviti-jawi');
+        if (el) el.value = aktiviti ? aktiviti.split('\n').map(b => tukarKeJawi(b)).join('\n') : '';
+      }
+    }
+
+    function kemaskiniPratontonJawiModalHSPKKQ() {
+      const tajuk = (document.getElementById('edit-hsp-kkq-tajuk')?.value || '').trim();
+      const hasil = (document.getElementById('edit-hsp-kkq-hasil')?.value || '').trim();
+      const aktiviti = (document.getElementById('edit-hsp-kkq-aktiviti')?.value || '').trim();
+
+      const elTajuk = document.getElementById('edit-hsp-kkq-tajuk-jawi');
+      if (elTajuk && !elTajuk.dataset.manual) {
+        elTajuk.value = tajuk ? tukarKeJawi(tajuk) : '';
+      }
+
+      const elHasil = document.getElementById('edit-hsp-kkq-hasil-jawi');
+      if (elHasil && !elHasil.dataset.manual) {
+        elHasil.value = hasil ? tukarKeJawi(hasil) : '';
+      }
+
+      const elAkt = document.getElementById('edit-hsp-kkq-aktiviti-jawi');
+      if (elAkt && !elAkt.dataset.manual) {
+        elAkt.value = aktiviti ? aktiviti.split('\n').map(b => tukarKeJawi(b)).join('\n') : '';
+      }
+    }
+
+    function tutupModalEditTopikHSPKKQ() {
+      const m = document.getElementById('modal-edit-topik-hsp-kkq');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function simpanModalEditTopikHSPKKQ(event) {
+      event.preventDefault();
+      const idxAsal = parseInt(document.getElementById('edit-hsp-kkq-idx')?.value || '-1', 10);
+      if (!Array.isArray(DATA_HSP_KKQ[tingkatanAktif])) DATA_HSP_KKQ[tingkatanAktif] = [];
+      const senarai = DATA_HSP_KKQ[tingkatanAktif];
+
+      const dataBaru = {
+        bidang: document.getElementById('edit-hsp-kkq-bidang')?.value || 'tajwid',
+        kod: (document.getElementById('edit-hsp-kkq-kod')?.value || '').trim(),
+        tajuk: (document.getElementById('edit-hsp-kkq-tajuk')?.value || '').trim(),
+        tajukJawi: (document.getElementById('edit-hsp-kkq-tajuk-jawi')?.value || '').trim(),
+        hasil: (document.getElementById('edit-hsp-kkq-hasil')?.value || '').trim(),
+        hasilJawi: (document.getElementById('edit-hsp-kkq-hasil-jawi')?.value || '').trim(),
+        aktiviti: (document.getElementById('edit-hsp-kkq-aktiviti')?.value || '').trim(),
+        aktivitiJawi: (document.getElementById('edit-hsp-kkq-aktiviti-jawi')?.value || '').trim()
+      };
+
+      if (idxAsal >= 0 && senarai[idxAsal]) {
+        senarai[idxAsal] = { ...senarai[idxAsal], ...dataBaru };
+      } else {
+        senarai.push(dataBaru);
+      }
+
+      try {
+        localStorage.setItem('kkq_hsp_custom_v1', JSON.stringify(DATA_HSP_KKQ));
+      } catch (e) {}
+
+      tutupModalEditTopikHSPKKQ();
+      renderPangkalanHSP();
+      isiDropdownRPH();
+      toast(idxAsal >= 0 ? 'Topik HSP KKQ berjaya dikemas kini!' : 'Topik HSP KKQ baharu berjaya ditambah!');
+    }
+
+    function padamTopikHSPKKQ() {
+      const idxAsal = parseInt(document.getElementById('edit-hsp-kkq-idx')?.value || '-1', 10);
+      const senarai = DATA_HSP_KKQ[tingkatanAktif] || [];
+      if (idxAsal < 0 || !senarai[idxAsal]) return;
+      senarai.splice(idxAsal, 1);
+      try {
+        localStorage.setItem('kkq_hsp_custom_v1', JSON.stringify(DATA_HSP_KKQ));
+      } catch (e) {}
+      tutupModalEditTopikHSPKKQ();
+      renderPangkalanHSP();
+      isiDropdownRPH();
+      toast('Topik HSP KKQ telah dipadam.');
     }
 
     function tukarHariKeJawi(hari) {
@@ -1322,6 +1638,49 @@
     let bulanCal = new Date();
     let tarikhCalDipilih = new Date().toISOString().slice(0, 10);
     let soalanKuizSemasa = [];
+
+    // Kunci storan tempatan & pemboleh ubah keadaan global yang diperlukan oleh modul KKQ
+    const KUNCI_TETAPAN = 'kkq_tetapan_v1';
+    const KUNCI_RPH = 'kkq_rekod_rph_v1';
+    const KUNCI_BUKU = 'kkq_sesi_buku_v1';
+    const KUNCI_CAL = 'kkq_slot_cal_v1';
+    const KUNCI_TABURAN_MINGGU = 'kkq_taburan_minggu_v1';
+    const KUNCI_RANKING_KKQ = 'kkq_ranking_prestasi_v1';
+    const KUNCI_MULA_SESI = 'kkq_tarikh_mula_sesi_v1';
+
+    let tingkatanAktif = 1;
+    let taburanMingguKKQ = {};
+    let rankingPrestasiKKQ = [];
+    let tapisRankingKKQAktif = 'semua';
+    let skorPeratusKuizTerakhir = 0;
+    let tarikhMulaSesiKKQ = '';
+
+    function normalisasiMasaPetang(teks) {
+      const s = String(teks || '').trim();
+      if (!s) return '-';
+      const match = s.match(/^petang\s+(.+)$/i);
+      if (match) return `${match[1].trim()} petang`;
+      return s;
+    }
+
+    function formatTarikhDDMMYYYY(isoStr) {
+      const s = String(isoStr || '').trim();
+      if (!s || s === '-') return '-';
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+      const d = new Date(`${s}T00:00:00`);
+      if (isNaN(d.getTime())) return s;
+      return formatTarikhISO(d).split('-').reverse().join('-');
+    }
+
+    function formatMasaPetang(inputEl) {
+      if (!inputEl) return;
+      const asal = inputEl.value;
+      const baru = normalisasiMasaPetang(asal);
+      if (baru !== asal && /^petang\s+/i.test(asal.trim())) {
+        inputEl.value = baru;
+      }
+    }
 
     function bukaModalModKhasKKQ() {
       const m = document.getElementById('modal-mod-khas-kkq');
@@ -1436,7 +1795,8 @@
       const mingguRaw = document.getElementById('sel-minggu')?.value || '1';
       const hariRaw = document.getElementById('sel-hari')?.value || 'Isnin';
       const tarikhRaw = document.getElementById('in-tarikh')?.value || '-';
-      const masaRaw = document.getElementById('in-masa')?.value || '-';
+      const tarikhPaparan = formatTarikhDDMMYYYY(tarikhRaw);
+      const masaRaw = normalisasiMasaPetang(document.getElementById('in-masa')?.value || '-');
       const kelasRaw = document.getElementById('in-kelas')?.value || '-';
 
       const outMinggu = document.getElementById('out-minggu');
@@ -1447,7 +1807,7 @@
 
       if (outMinggu) outMinggu.textContent = mingguRaw;
       if (outHari) outHari.textContent = hariRaw;
-      if (outTarikh) outTarikh.textContent = tarikhRaw;
+      if (outTarikh) outTarikh.textContent = tarikhPaparan;
       if (outMasa) outMasa.textContent = masaRaw;
       if (outKelas) outKelas.textContent = kelasRaw;
 
@@ -1585,6 +1945,230 @@
       if (id === 'modul-buku') renderSesiBuku();
       if (id === 'modul-kalendar') renderCal();
       if (id === 'modul-pangkalan') renderPangkalanHSP();
+    }
+
+    function formatTarikhISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function simpanSlotCalStorage() {
+      try {
+        localStorage.setItem(KUNCI_CAL, JSON.stringify(slotCal));
+      } catch (e) {}
+    }
+
+    function simpanTarikhMulaSesiKKQ() {
+      const inp = document.getElementById('in-cal-mula-sesi');
+      tarikhMulaSesiKKQ = (inp?.value || '').trim();
+      try {
+        localStorage.setItem(KUNCI_MULA_SESI, tarikhMulaSesiKKQ);
+      } catch (e) {}
+      kemaskiniStatusMulaSesiKKQ();
+      renderCal();
+      toast(tarikhMulaSesiKKQ ? `Tarikh mula sesi disimpan (${tarikhMulaSesiKKQ}).` : 'Tarikh mula sesi dikosongkan.');
+    }
+
+    function kemaskiniStatusMulaSesiKKQ() {
+      const lbl = document.getElementById('lbl-status-mula-sesi');
+      const inp = document.getElementById('in-cal-mula-sesi');
+      if (inp && tarikhMulaSesiKKQ) inp.value = tarikhMulaSesiKKQ;
+      if (!lbl) return;
+      if (!tarikhMulaSesiKKQ) {
+        lbl.textContent = 'Tetapkan tarikh untuk mengira Minggu 1 secara automatik.';
+        return;
+      }
+      const dMula = new Date(`${tarikhMulaSesiKKQ}T00:00:00`);
+      if (isNaN(dMula.getTime())) {
+        lbl.textContent = 'Format tarikh mula sesi tidak sah.';
+        return;
+      }
+      const dDipilih = new Date(`${tarikhCalDipilih}T00:00:00`);
+      const diffHari = Math.floor((dDipilih - dMula) / (1000 * 60 * 60 * 24));
+      const minggu = diffHari >= 0 ? Math.min(43, Math.floor(diffHari / 7) + 1) : 0;
+      lbl.textContent = minggu > 0
+        ? `Tarikh dipilih berada dalam Minggu ${minggu} sesi persekolahan.`
+        : 'Tarikh dipilih sebelum tarikh mula sesi.';
+    }
+
+    function isiDropdownLompatMingguCal() {
+      const sel = document.getElementById('sel-cal-lompat-minggu');
+      if (!sel) return;
+      const nilaiAsal = sel.value;
+      sel.innerHTML = '<option value="">Minggu...</option>' + Array.from({ length: 43 }, (_, i) => {
+        const m = i + 1;
+        return `<option value="${m}">Minggu ${m}</option>`;
+      }).join('');
+      if (nilaiAsal) sel.value = nilaiAsal;
+    }
+
+    function lompatKeMingguCal(noMingguStr) {
+      const noMinggu = parseInt(noMingguStr, 10);
+      if (!noMinggu || noMinggu < 1 || noMinggu > 43) return;
+      if (!tarikhMulaSesiKKQ) {
+        toast('Sila tetapkan Tarikh Mula Sesi Persekolahan dahulu.');
+        return;
+      }
+      const dMula = new Date(`${tarikhMulaSesiKKQ}T00:00:00`);
+      if (isNaN(dMula.getTime())) return;
+      dMula.setDate(dMula.getDate() + (noMinggu - 1) * 7);
+      tarikhCalDipilih = formatTarikhISO(dMula);
+      bulanCal = new Date(dMula.getFullYear(), dMula.getMonth(), 1);
+      renderCal();
+      toast(`Melompat ke Minggu ${noMinggu} (${tarikhCalDipilih}).`);
+    }
+
+    function lompatMingguRelatifCal(delta) {
+      const base = new Date(`${tarikhCalDipilih}T00:00:00`);
+      if (isNaN(base.getTime())) return;
+      base.setDate(base.getDate() + delta * 7);
+      tarikhCalDipilih = formatTarikhISO(base);
+      bulanCal = new Date(base.getFullYear(), base.getMonth(), 1);
+      renderCal();
+    }
+
+    function tukarBulanCal(delta) {
+      bulanCal = new Date(bulanCal.getFullYear(), bulanCal.getMonth() + delta, 1);
+      renderCal();
+    }
+
+    function hariIniCal() {
+      const kini = new Date();
+      tarikhCalDipilih = formatTarikhISO(kini);
+      bulanCal = new Date(kini.getFullYear(), kini.getMonth(), 1);
+      renderCal();
+    }
+
+    function pilihTarikhCal(iso) {
+      tarikhCalDipilih = iso;
+      renderCal();
+    }
+
+    function tambahSlotKalendar(event) {
+      event.preventDefault();
+      const jenis = document.getElementById('sel-cal-jenis')?.value || 'pdpc';
+      const ting = parseInt(document.getElementById('sel-cal-ting')?.value || '1', 10);
+      const kelas = (document.getElementById('in-cal-kelas')?.value || '1 Alfarabi').trim();
+      const masa = (document.getElementById('in-cal-masa')?.value || '-').trim();
+      const catatan = (document.getElementById('in-cal-catatan')?.value || '').trim();
+      const ulang = Boolean(document.getElementById('chk-cal-ulang')?.checked);
+      const bilUlang = ulang ? Math.min(52, Math.max(2, parseInt(document.getElementById('in-cal-bil-ulang')?.value || '2', 10))) : 1;
+
+      const asas = new Date(`${tarikhCalDipilih}T00:00:00`);
+      if (isNaN(asas.getTime())) return;
+
+      for (let i = 0; i < bilUlang; i++) {
+        const d = new Date(asas.getFullYear(), asas.getMonth(), asas.getDate() + i * 7);
+        slotCal.push({
+          id: 'slot_' + Date.now() + '_' + i,
+          tarikh: formatTarikhISO(d),
+          jenis,
+          ting,
+          kelas,
+          masa,
+          catatan
+        });
+      }
+
+      simpanSlotCalStorage();
+      const catEl = document.getElementById('in-cal-catatan');
+      if (catEl) catEl.value = '';
+      renderCal();
+      toast(bilUlang > 1 ? `${bilUlang} slot mingguan berjaya disimpan!` : 'Slot kalendar berjaya disimpan!');
+    }
+
+    function padamSlotCal(id) {
+      slotCal = slotCal.filter(s => s.id !== id);
+      simpanSlotCalStorage();
+      renderCal();
+      toast('Slot kalendar dipadam.');
+    }
+
+    function renderCal() {
+      kemaskiniStatusMulaSesiKKQ();
+      isiDropdownLompatMingguCal();
+
+      const namaBulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      const tahun = bulanCal.getFullYear();
+      const bulan = bulanCal.getMonth();
+
+      const tajukBulan = document.getElementById('tajuk-bulan-cal');
+      if (tajukBulan) tajukBulan.textContent = `${namaBulan[bulan]} ${tahun}`;
+
+      const lblTarikh = document.getElementById('label-tarikh-cal');
+      if (lblTarikh) lblTarikh.textContent = tarikhCalDipilih;
+
+      const grid = document.getElementById('grid-hari-cal');
+      if (grid) {
+        const hariPertama = new Date(tahun, bulan, 1).getDay();
+        const jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
+        const hariIniISO = formatTarikhISO(new Date());
+        const sel = [];
+
+        for (let i = 0; i < hariPertama; i++) {
+          sel.push('<div class="min-h-[76px] rounded-xl bg-slate-50/60 border border-slate-100"></div>');
+        }
+
+        const warnaJenis = {
+          pdpc: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+          cuti: 'bg-rose-100 text-rose-900 border-rose-200',
+          mesyuarat: 'bg-sky-100 text-sky-900 border-sky-200',
+          program: 'bg-amber-100 text-amber-950 border-amber-200',
+          crk: 'bg-purple-100 text-purple-900 border-purple-200'
+        };
+
+        for (let hari = 1; hari <= jumlahHari; hari++) {
+          const iso = `${tahun}-${String(bulan + 1).padStart(2, '0')}-${String(hari).padStart(2, '0')}`;
+          const slotHari = slotCal.filter(s => s.tarikh === iso);
+          const isDipilih = iso === tarikhCalDipilih;
+          const isHariIni = iso === hariIniISO;
+
+          const lencana = slotHari.slice(0, 2).map(s => {
+            const cls = warnaJenis[s.jenis] || 'bg-slate-100 text-slate-800 border-slate-200';
+            return `<div class="px-1.5 py-0.5 rounded border text-[9px] font-extrabold truncate ${cls}">${s.kelas || s.jenis}</div>`;
+          }).join('');
+
+          const lebih = slotHari.length > 2
+            ? `<div class="text-[9px] font-bold text-slate-500">+${slotHari.length - 2} lagi</div>`
+            : '';
+
+          sel.push(`
+            <button type="button" onclick="pilihTarikhCal('${iso}')" class="min-h-[76px] p-1.5 rounded-xl border text-left flex flex-col gap-1 transition cursor-pointer ${isDipilih ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-400/50' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-extrabold ${isHariIni ? 'px-1.5 py-0.5 rounded-full bg-indigo-600 text-white' : 'text-slate-800'}">${hari}</span>
+                ${slotHari.length ? `<span class="text-[9px] font-extrabold text-emerald-700">${slotHari.length}</span>` : ''}
+              </div>
+              ${lencana}
+              ${lebih}
+            </button>
+          `);
+        }
+
+        grid.innerHTML = sel.join('');
+      }
+
+      const senaraiHari = slotCal.filter(s => s.tarikh === tarikhCalDipilih);
+      const bilEl = document.getElementById('bil-slot-tarikh');
+      if (bilEl) bilEl.textContent = `${senaraiHari.length} Slot`;
+
+      const bekas = document.getElementById('senarai-slot-tarikh-aktif');
+      if (bekas) {
+        if (!senaraiHari.length) {
+          bekas.innerHTML = '<p class="text-xs text-slate-500">Tiada slot pada tarikh ini.</p>';
+        } else {
+          bekas.innerHTML = senaraiHari.map(s => `
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <p class="font-extrabold text-slate-900 uppercase">${s.jenis} • T${s.ting || 1} (${s.kelas || '-'})</p>
+                <p class="text-[11px] text-slate-600">${s.masa || '-'}${s.catatan ? ` — ${s.catatan}` : ''}</p>
+              </div>
+              <button type="button" onclick="padamSlotCal('${s.id}')" class="text-rose-600 hover:text-rose-800 font-bold cursor-pointer shrink-0">✕</button>
+            </div>
+          `).join('');
+        }
+      }
     }
 
     function tukarTingkatan(t, notif = true) {
@@ -2225,6 +2809,39 @@
       document.execCommand('copy');
       document.body.removeChild(ta);
       toast('Teks RPH disalin!');
+    }
+
+    function eksportKeWord() {
+      try {
+        const kertas = document.getElementById('kertas-rph');
+        if (!kertas) {
+          toast('Kertas RPH tidak ditemui untuk dieksport.');
+          return;
+        }
+        const minggu = (document.getElementById('out-minggu')?.textContent || '1').trim();
+        const tarikh = (document.getElementById('out-tarikh')?.textContent || new Date().toISOString().slice(0, 10)).trim();
+        const kelas = (document.getElementById('out-kelas')?.textContent || 'KKQ').trim().replace(/\s+/g, '_');
+
+        const html = `<html><head><meta charset="utf-8"><style>
+          body { font-family: 'Amiri', Arial, sans-serif; color: #0f172a; }
+          table { border-collapse: collapse; width: 100%; font-size: 13px; }
+          th, td { border: 1px solid #64748b; padding: 6px 8px; vertical-align: top; }
+          th { background: #f1f5f9; font-weight: bold; }
+        </style></head><body>${kertas.innerHTML}</body></html>`;
+
+        const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RPH_KKQ_T${tingkatanAktif}_M${minggu}_${kelas}_${tarikh}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast('Fail Word (.doc) RPH KKQ berjaya dimuat turun!');
+      } catch (e) {
+        toast('Gagal mengeksport RPH ke Word.');
+      }
     }
 
     const BANK_SOALAN_KANDUNGAN_KKQ = [
@@ -2965,538 +3582,45 @@
       const senaraiAsal = DATA_HSP_KKQ[tingkatanAktif] || [];
       const rows = senaraiAsal
         .map((x, idxAsal) => ({ ...x, idxAsal }))
-        .filter(x => `${x.bidang} ${x.kod} ${x.tajuk} ${x.hasil}`.toLowerCase().includes(q));
+        .filter(x => `${x.bidang} ${x.kod} ${x.tajuk} ${x.tajukJawi || ''} ${x.hasil} ${x.hasilJawi || ''}`.toLowerCase().includes(q));
       document.getElementById('badan-jadual-hsp').innerHTML = rows.map(x => {
         const b = BIDANG_KKQ.find(k => k.id === x.bidang);
         return `
           <tr class="hover:bg-emerald-50/40">
             <td class="py-2.5 px-3 whitespace-nowrap text-right"><span class="px-2.5 py-1 rounded-lg border text-sm sm:text-base font-bold rtl-arabic ${b?.badge || ''}">${b?.jawi || tukarKeJawi(x.bidang)}</span></td>
             <td class="py-2.5 px-3 font-extrabold text-slate-800 whitespace-nowrap">${x.kod}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-900 text-right rtl-arabic text-base sm:text-lg leading-relaxed">${tukarKeJawi(x.tajuk)}</td>
-            <td class="py-2.5 px-3 text-slate-700 text-right rtl-arabic text-base sm:text-lg leading-relaxed">${tukarKeJawi(x.hasil)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 text-right rtl-arabic text-base sm:text-lg leading-relaxed">${x.tajukJawi || tukarKeJawi(x.tajuk)}</td>
+            <td class="py-2.5 px-3 text-slate-700 text-right rtl-arabic text-base sm:text-lg leading-relaxed">${x.hasilJawi || tukarKeJawi(x.hasil)}</td>
             <td class="py-2.5 px-3 text-center whitespace-nowrap">
-              <button type="button" onclick="bukaModalEditTopikHSPKKQ(${x.idxAsal})" class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-extrabold mr-1 cursor-pointer">✏️ Edit</button>
-              <button type="button" onclick="janaDariHSP('${x.bidang}','${x.kod}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">⚡ Jana RPH</button>
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="bukaModalEditTopikHSPKKQ(${x.idxAsal})" class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-extrabold cursor-pointer">✏️ Sunting</button>
+                <button type="button" onclick="janaDariHSP('${x.bidang}','${x.kod}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">⚡ Jana RPH</button>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function simpanCal() {
-      try {
-        localStorage.setItem(KUNCI_CAL, JSON.stringify(slotCal));
-      } catch (e) {}
-    }
-
-    function tambahSlotKalendar(event) {
-      event.preventDefault();
-      const jenis = document.getElementById('sel-cal-jenis')?.value || 'pdpc';
-      const ting = document.getElementById('sel-cal-ting')?.value || String(tingkatanAktif);
-      const kelas = document.getElementById('in-cal-kelas')?.value.trim() || `${tingkatanAktif} Alfarabi`;
-      const masa = document.getElementById('in-cal-masa')?.value.trim() || '-';
-      const catatan = document.getElementById('in-cal-catatan')?.value.trim() || '';
-      const ulang = Boolean(document.getElementById('chk-cal-ulang')?.checked);
-      const bilUlang = ulang ? Math.min(52, Math.max(2, parseInt(document.getElementById('in-cal-bil-ulang')?.value || '10', 10))) : 1;
-
-      const tarikhAsas = new Date(`${tarikhCalDipilih}T00:00:00`);
-      const capMasa = Date.now();
-      for (let i = 0; i < bilUlang; i++) {
-        const d = new Date(tarikhAsas);
-        d.setDate(d.getDate() + (i * 7));
-        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        slotCal.push({
-          id: `cal_${capMasa}_${i}`,
-          tarikh: iso,
-          jenis,
-          ting,
-          kelas,
-          masa,
-          catatan
-        });
-      }
-
-      simpanCal();
-      const inCatatan = document.getElementById('in-cal-catatan');
-      if (inCatatan) inCatatan.value = '';
-      const chkUlang = document.getElementById('chk-cal-ulang');
-      const inBil = document.getElementById('in-cal-bil-ulang');
-      if (chkUlang) chkUlang.checked = false;
-      if (inBil) inBil.disabled = true;
-      renderCal();
-      toast(ulang ? `Slot berjaya diulang untuk ${bilUlang} minggu berturut-turut!` : 'Slot kalendar berjaya disimpan!');
-    }
-
-    function padamSlotCal(id) {
-      slotCal = slotCal.filter(s => s.id !== id);
-      simpanCal();
-      renderCal();
-      toast('Slot kalendar telah dipadam.');
-    }
-
-    function tukarBulanCal(delta) {
-      bulanCal = new Date(bulanCal.getFullYear(), bulanCal.getMonth() + delta, 1);
-      renderCal();
-    }
-
-    function hariIniCal() {
-      const kini = new Date();
-      bulanCal = new Date(kini.getFullYear(), kini.getMonth(), 1);
-      tarikhCalDipilih = kini.toISOString().slice(0, 10);
-      renderCal();
-    }
-
-    function simpanTarikhMulaSesiKKQ() {
-      const val = document.getElementById('in-cal-mula-sesi')?.value || '';
-      if (!val) {
-        toast('Sila pilih Tarikh Mula Sesi Persekolahan terlebih dahulu.');
-        return;
-      }
-      tarikhMulaSesiKKQ = val;
-      try {
-        localStorage.setItem(KUNCI_MULA_SESI, tarikhMulaSesiKKQ);
-      } catch (e) {}
-      const d = new Date(`${val}T00:00:00`);
-      if (!isNaN(d.getTime())) {
-        bulanCal = new Date(d.getFullYear(), d.getMonth(), 1);
-        tarikhCalDipilih = val;
-      }
-      renderCal();
-      toast(`Tarikh Mula Sesi Persekolahan ditetapkan: ${val}`);
-    }
-
-    function kiraMingguDariTarikhMula(isoTarikh) {
-      if (!tarikhMulaSesiKKQ || !isoTarikh) return null;
-      const dMula = new Date(`${tarikhMulaSesiKKQ}T00:00:00`);
-      const dSemasa = new Date(`${isoTarikh}T00:00:00`);
-      if (isNaN(dMula.getTime()) || isNaN(dSemasa.getTime())) return null;
-      const bezaHari = Math.floor((dSemasa - dMula) / (1000 * 60 * 60 * 24));
-      if (bezaHari < 0) return null;
-      return Math.floor(bezaHari / 7) + 1;
-    }
-
-    function lompatKeMingguCal(noMinggu) {
-      const m = parseInt(noMinggu, 10);
-      if (!m || m < 1) return;
-      if (!tarikhMulaSesiKKQ) {
-        toast('Sila tetapkan Tarikh Mula Sesi Persekolahan terlebih dahulu.');
-        return;
-      }
-      const d = new Date(`${tarikhMulaSesiKKQ}T00:00:00`);
-      if (isNaN(d.getTime())) return;
-      d.setDate(d.getDate() + ((m - 1) * 7));
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      bulanCal = new Date(d.getFullYear(), d.getMonth(), 1);
-      tarikhCalDipilih = iso;
-      renderCal();
-      toast(`Dipaparkan: Minggu ${m} (${iso})`);
-    }
-
-    function lompatMingguRelatifCal(delta) {
-      if (!tarikhMulaSesiKKQ) {
-        const d = new Date(`${tarikhCalDipilih}T00:00:00`);
-        if (isNaN(d.getTime())) return;
-        d.setDate(d.getDate() + (delta * 7));
-        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        bulanCal = new Date(d.getFullYear(), d.getMonth(), 1);
-        tarikhCalDipilih = iso;
-        renderCal();
-        return;
-      }
-      const semasa = kiraMingguDariTarikhMula(tarikhCalDipilih) || 1;
-      const baharu = Math.max(1, Math.min(43, semasa + delta));
-      lompatKeMingguCal(baharu);
-    }
-
-    function renderCal() {
-      const tahun = bulanCal.getFullYear();
-      const bulan = bulanCal.getMonth();
-      const namaBulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
-
-      const inMula = document.getElementById('in-cal-mula-sesi');
-      if (inMula && tarikhMulaSesiKKQ) inMula.value = tarikhMulaSesiKKQ;
-      const lblMula = document.getElementById('lbl-status-mula-sesi');
-      if (lblMula) {
-        lblMula.textContent = tarikhMulaSesiKKQ
-          ? `✅ Mula sesi: ${tarikhMulaSesiKKQ} (Minggu 1)`
-          : 'Tetapkan tarikh untuk mengira Minggu 1 secara automatik.';
-      }
-
-      const tajukEl = document.getElementById('tajuk-bulan-cal');
-      if (tajukEl) tajukEl.textContent = `${namaBulan[bulan]} ${tahun}`;
-
-      const lblTarikh = document.getElementById('label-tarikh-cal');
-      const mAktif = kiraMingguDariTarikhMula(tarikhCalDipilih);
-      if (lblTarikh) lblTarikh.textContent = mAktif ? `${tarikhCalDipilih} (Minggu ${mAktif})` : tarikhCalDipilih;
-
-      const selMingguCal = document.getElementById('sel-cal-lompat-minggu');
-      if (selMingguCal) {
-        let opt = '<option value="">Minggu...</option>';
-        for (let i = 1; i <= 43; i++) {
-          opt += `<option value="${i}" ${mAktif === i ? 'selected' : ''}>Minggu ${i}</option>`;
-        }
-        selMingguCal.innerHTML = opt;
-      }
-
-      const grid = document.getElementById('grid-hari-cal');
-      if (grid) {
-        const hariPertama = new Date(tahun, bulan, 1).getDay();
-        const bilHari = new Date(tahun, bulan + 1, 0).getDate();
-        const warnaDot = {
-          pdpc: 'bg-emerald-500',
-          cuti: 'bg-rose-500',
-          mesyuarat: 'bg-sky-600',
-          program: 'bg-amber-400',
-          crk: 'bg-violet-600'
-        };
-
-        let html = '';
-        for (let i = 0; i < hariPertama; i++) {
-          html += '<div class="p-2 rounded-xl bg-slate-50/50"></div>';
-        }
-        for (let h = 1; h <= bilHari; h++) {
-          const iso = `${tahun}-${String(bulan + 1).padStart(2, '0')}-${String(h).padStart(2, '0')}`;
-          const dipilih = iso === tarikhCalDipilih;
-          const ialahMulaSesi = Boolean(tarikhMulaSesiKKQ && iso === tarikhMulaSesiKKQ);
-          const mingguNo = kiraMingguDariTarikhMula(iso);
-          const slotHari = slotCal.filter(s => s.tarikh === iso);
-          const dots = slotHari.slice(0, 4).map(s => `<span class="w-2.5 h-2.5 rounded-full ${warnaDot[s.jenis] || 'bg-emerald-500'}"></span>`).join('');
-          html += `
-            <button type="button" onclick="tarikhCalDipilih='${iso}'; renderCal();" class="p-2 min-h-[56px] rounded-xl border text-left flex flex-col justify-between transition cursor-pointer ${dipilih ? 'border-emerald-600 bg-emerald-50' : (ialahMulaSesi ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:bg-slate-50')}">
-              <div class="flex items-center justify-between gap-1 w-full">
-                <span class="text-xs font-extrabold text-slate-900">${h}</span>
-                ${mingguNo ? `<span class="text-[9px] font-extrabold px-1 rounded ${ialahMulaSesi ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">M${mingguNo}</span>` : ''}
-              </div>
-              <div class="flex flex-wrap gap-1 mt-1">${dots}</div>
-            </button>
-          `;
-        }
-        grid.innerHTML = html;
-      }
-
-      const senaraiSlot = slotCal.filter(s => s.tarikh === tarikhCalDipilih);
-      const bilEl = document.getElementById('bil-slot-tarikh');
-      if (bilEl) bilEl.textContent = `${senaraiSlot.length} Slot`;
-
-      const bekasSlot = document.getElementById('senarai-slot-tarikh-aktif');
-      if (bekasSlot) {
-        if (!senaraiSlot.length) {
-          bekasSlot.innerHTML = '<p class="text-xs text-slate-500">Tiada slot pada tarikh ini.</p>';
-        } else {
-          const labelJenis = {
-            pdpc: '🟢 Kelas KKQ / PdPc',
-            cuti: '🔴 Cuti Sekolah / Umum',
-            mesyuarat: '🔵 Mesyuarat',
-            program: '🟡 Program Sekolah',
-            crk: '🟣 CRK'
-          };
-          bekasSlot.innerHTML = senaraiSlot.map(s => `
-            <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 text-xs space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold text-slate-900">${labelJenis[s.jenis] || s.jenis}</span>
-                <button type="button" onclick="padamSlotCal('${s.id}')" class="text-rose-600 hover:underline font-bold cursor-pointer">Padam</button>
-              </div>
-              <p class="text-[11px] font-semibold text-slate-700">${s.jenis === 'pdpc' ? `T${s.ting} • ${s.kelas} • ` : ''}${s.masa}</p>
-              ${s.catatan ? `<p class="text-[11px] text-slate-600">${s.catatan}</p>` : ''}
+    function paparKadBidangKKQ() {
+      const bekas = document.getElementById('kad-bidang-kkq');
+      if (!bekas) return;
+      const senarai = DATA_HSP_KKQ[tingkatanAktif] || [];
+      bekas.innerHTML = BIDANG_KKQ.map(b => {
+        const bil = senarai.filter(x => x.bidang === b.id).length;
+        return `
+          <div class="p-4 rounded-2xl bg-gradient-to-br ${b.warna} text-white shadow-sm flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <p class="rtl-arabic text-lg font-bold leading-tight">${b.jawi}</p>
+              <p class="text-xs font-extrabold">${b.nama}</p>
+              <p class="text-[11px] text-white/85 font-semibold">${bil} Topik HSP</p>
             </div>
-          `).join('');
-        }
-      }
-    }
-
-    function muatBidangCustom() {
-      try {
-        const custom = JSON.parse(localStorage.getItem('kkq_bidang_custom_v1') || 'null');
-        if (Array.isArray(custom)) {
-          custom.forEach(c => {
-            const target = BIDANG_KKQ.find(b => b.id === c.id);
-            if (target) {
-              if (c.nama) target.nama = c.nama;
-              if (c.jawi) target.jawi = c.jawi;
-            }
-          });
-        }
-      } catch (e) {}
-    }
-
-    function muatHSPCustom() {
-      try {
-        const custom = JSON.parse(localStorage.getItem('kkq_hsp_custom_v1') || 'null');
-        if (custom && typeof custom === 'object') {
-          [1, 2, 3].forEach(t => {
-            if (Array.isArray(custom[t])) DATA_HSP_KKQ[t] = custom[t];
-          });
-        }
-      } catch (e) {}
-    }
-
-    function janaTaburanMingguAsal(ting) {
-      const semuaTopik = DATA_HSP_KKQ[ting] || DATA_HSP_KKQ[1] || [];
-      const hasil = [];
-      for (let m = 1; m <= 43; m++) {
-        const t = semuaTopik.length ? semuaTopik[(m - 1) % semuaTopik.length] : null;
-        hasil.push({
-          minggu: m,
-          bidang: t ? t.bidang : 'tajwid',
-          kod: t ? t.kod : '',
-          catatan: m % 10 === 0 ? 'Pentaksiran / Ulangkaji' : 'Talaqqi & Tasmik'
-        });
-      }
-      return hasil;
-    }
-
-    function dapatkanTaburanMingguAktif() {
-      if (!Array.isArray(taburanMingguKKQ[tingkatanAktif]) || !taburanMingguKKQ[tingkatanAktif].length) {
-        taburanMingguKKQ[tingkatanAktif] = janaTaburanMingguAsal(tingkatanAktif);
-      }
-      return taburanMingguKKQ[tingkatanAktif];
-    }
-
-    function simpanTaburanMingguStorage() {
-      try {
-        localStorage.setItem(KUNCI_TABURAN_MINGGU, JSON.stringify(taburanMingguKKQ));
-      } catch (e) {}
-    }
-
-    function paparTetapan() {
-      const dash = document.getElementById('header-nama-dashboard');
-      if (dash) dash.textContent = tetapan.namaDashboard || 'Dashboard Kelas Kemahiran Al-Quran (KKQ)';
-
-      // Papar Gambar Profil Guru di Header Utama
-      const avatarEl = document.getElementById('header-guru-avatar');
-      if (avatarEl) {
-        if (tetapan.gambarGuru) {
-          avatarEl.innerHTML = `<img src="${tetapan.gambarGuru}" alt="Gambar Guru" class="w-full h-full object-cover">`;
-        } else {
-          avatarEl.textContent = 'KKQ';
-        }
-      }
-
-      const sek = document.getElementById('header-nama-sekolah');
-      const guru = document.getElementById('header-nama-guru');
-      const pembahagi = document.getElementById('header-pembahagi-profil');
-      if (sek) {
-        sek.textContent = tetapan.sekolahBm || '';
-        sek.classList.toggle('hidden', !tetapan.sekolahBm);
-      }
-      if (guru) {
-        guru.textContent = tetapan.namaGuru || '';
-        guru.classList.toggle('hidden', !tetapan.namaGuru);
-      }
-      if (pembahagi) {
-        pembahagi.classList.toggle('hidden', !(tetapan.sekolahBm && tetapan.namaGuru));
-      }
-
-      // Papar Logo Sekolah, Logo KPM & Nama Sekolah di Header Kertas RPH
-      const rphHeaderSek = document.getElementById('rph-header-sekolah');
-      const rphLogosWrap = document.getElementById('rph-header-logos');
-      const outLogoSek = document.getElementById('out-rph-logo');
-      const outLogoKpm = document.getElementById('out-rph-logo-kpm');
-      const outSekBm = document.getElementById('out-rph-sekolah-bm');
-      const outSekAr = document.getElementById('out-rph-sekolah-arab');
-
-      if (outLogoSek) {
-        outLogoSek.src = tetapan.logoSekolah || '';
-        outLogoSek.classList.toggle('hidden', !tetapan.logoSekolah);
-      }
-      if (outLogoKpm) {
-        outLogoKpm.src = tetapan.logoKpm || '';
-        outLogoKpm.classList.toggle('hidden', !tetapan.logoKpm);
-      }
-      if (rphLogosWrap) {
-        rphLogosWrap.classList.toggle('hidden', !(tetapan.logoSekolah || tetapan.logoKpm));
-      }
-      if (outSekBm) {
-        outSekBm.textContent = tetapan.sekolahBm || '';
-        outSekBm.classList.toggle('hidden', !tetapan.sekolahBm);
-      }
-      if (outSekAr) {
-        outSekAr.textContent = tetapan.sekolahArab || '';
-        outSekAr.classList.toggle('hidden', !tetapan.sekolahArab);
-      }
-      if (rphHeaderSek) {
-        const adaInfoSekolah = Boolean(tetapan.logoSekolah || tetapan.logoKpm || tetapan.sekolahBm || tetapan.sekolahArab);
-        rphHeaderSek.classList.toggle('hidden', !adaInfoSekolah);
-      }
-
-      const rphArab = document.getElementById('out-rph-tajuk-arab');
-      if (rphArab && tetapan.rphTajukArab) rphArab.textContent = tetapan.rphTajukArab;
-      const rphBm = document.getElementById('out-rph-tajuk-bm');
-      if (rphBm && tetapan.rphTajukBm) rphBm.textContent = tetapan.rphTajukBm;
-
-      // Kemas kini pratonton imej di dalam modal Tetapan juga
-      if (typeof kemaskiniPratontonHeaderTetapanKKQ === 'function') {
-        kemaskiniPratontonHeaderTetapanKKQ();
-      }
-    }
-
-    function bukaModalTetapan() {
-      const setVal = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.value = val || '';
-      };
-      setVal('in-tet-nama-dash', tetapan.namaDashboard);
-      setVal('in-tet-guru', tetapan.namaGuru);
-      setVal('in-tet-sek-bm', tetapan.sekolahBm);
-      setVal('in-tet-sek-ar', tetapan.sekolahArab);
-      setVal('in-tet-rph-arab', tetapan.rphTajukArab);
-      setVal('in-tet-rph-bm', tetapan.rphTajukBm);
-      setVal('in-tet-rph-subtajuk', tetapan.rphSubtajuk);
-      setVal('in-tet-gdrive-url', tetapan.gdriveUrl);
-      setVal('in-tet-gdrive-folder', tetapan.gdriveFolderId);
-      setVal('in-tet-gsheets-url', tetapan.gsheetsUrl);
-
-      if (typeof kemaskiniPratontonHeaderTetapanKKQ === 'function') {
-        kemaskiniPratontonHeaderTetapanKKQ();
-      }
-
-      const modal = document.getElementById('modal-tetapan');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function tutupModalTetapan() {
-      const modal = document.getElementById('modal-tetapan');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function simpanTetapan(event) {
-      event.preventDefault();
-      const getVal = id => (document.getElementById(id)?.value || '').trim();
-      tetapan.namaDashboard = getVal('in-tet-nama-dash') || 'Dashboard Kelas Kemahiran Al-Quran (KKQ)';
-      tetapan.namaGuru = getVal('in-tet-guru');
-      tetapan.sekolahBm = getVal('in-tet-sek-bm');
-      tetapan.sekolahArab = getVal('in-tet-sek-ar');
-      tetapan.rphTajukArab = getVal('in-tet-rph-arab') || 'رنجڠن فڠاجرن هارين  کلس کماهرن القرءان';
-      tetapan.rphTajukBm = getVal('in-tet-rph-bm') || 'RANCANGAN PENGAJARAN HARIAN (RPH)';
-      tetapan.rphSubtajuk = getVal('in-tet-rph-subtajuk') || `KELAS KEMAHIRAN AL-QURAN (KKQ) • TINGKATAN ${tingkatanAktif}`;
-      tetapan.gdriveUrl = getVal('in-tet-gdrive-url');
-      tetapan.gdriveFolderId = getVal('in-tet-gdrive-folder');
-      tetapan.gsheetsUrl = getVal('in-tet-gsheets-url');
-
-      try {
-        localStorage.setItem(KUNCI_TETAPAN, JSON.stringify(tetapan));
-      } catch (e) {}
-
-      paparTetapan();
-      tutupModalTetapan();
-      toast('Tetapan dashboard berjaya disimpan!');
-    }
-
-    function kemaskiniPratontonHeaderTetapanKKQ() {
-      const getVal = id => (document.getElementById(id)?.value || '').trim();
-      const sekBm = getVal('in-tet-sek-bm');
-      const sekAr = getVal('in-tet-sek-ar');
-      const tAr = getVal('in-tet-rph-arab');
-      const tBm = getVal('in-tet-rph-bm');
-      const sub = getVal('in-tet-rph-subtajuk');
-
-      const pratontonGuru = document.getElementById('pratonton-gambar-guru-modal');
-      if (pratontonGuru) {
-        if (tetapan.gambarGuru) {
-          pratontonGuru.innerHTML = `<img src="${tetapan.gambarGuru}" alt="Gambar Guru" class="w-full h-full object-cover">`;
-        } else {
-          pratontonGuru.innerHTML = '<span class="text-xs font-extrabold text-indigo-700">GURU</span>';
-        }
-      }
-
-      const setImgToggle = (id, src) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.src = src || '';
-        el.classList.toggle('hidden', !src);
-      };
-      setImgToggle('pratonton-logo-sekolah-modal', tetapan.logoSekolah);
-      setImgToggle('pratonton-logo-kpm-modal', tetapan.logoKpm);
-      setImgToggle('pratonton-rph-logo-sek-img', tetapan.logoSekolah);
-      setImgToggle('pratonton-rph-logo-kpm-img', tetapan.logoKpm);
-
-      const logosModalWrap = document.getElementById('pratonton-rph-logos-modal');
-      if (logosModalWrap) {
-        logosModalWrap.classList.toggle('hidden', !(tetapan.logoSekolah || tetapan.logoKpm));
-      }
-
-      const setTxtToggle = (id, txt) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = txt;
-        el.classList.toggle('hidden', !txt);
-      };
-      setTxtToggle('pratonton-rph-sekolah-bm-modal', sekBm);
-      setTxtToggle('pratonton-rph-sekolah-ar-modal', sekAr);
-      const elAr = document.getElementById('pratonton-rph-tajuk-ar-modal');
-      if (elAr) elAr.textContent = tAr || 'رنجڠن فڠاجرن هارين  کلس کماهرن القرءان';
-      const elBm = document.getElementById('pratonton-rph-tajuk-bm-modal');
-      if (elBm) elBm.textContent = tBm || 'RANCANGAN PENGAJARAN HARIAN (RPH)';
-      const elSub = document.getElementById('pratonton-rph-subtajuk-modal');
-      if (elSub) elSub.textContent = sub || `KELAS KEMAHIRAN AL-QURAN (KKQ) • TINGKATAN ${tingkatanAktif}`;
-    }
-
-    function muatImejTetapan(input, kunci) {
-      const fail = input?.files?.[0];
-      if (!fail) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        tetapan[kunci] = e.target.result;
-        try { localStorage.setItem(KUNCI_TETAPAN, JSON.stringify(tetapan)); } catch (err) {}
-        paparTetapan();
-        toast('Imej berjaya dimuat naik!');
-      };
-      reader.readAsDataURL(fail);
-    }
-
-    function buangImejTetapan(kunci) {
-      tetapan[kunci] = '';
-      try { localStorage.setItem(KUNCI_TETAPAN, JSON.stringify(tetapan)); } catch (err) {}
-      paparTetapan();
-      toast('Imej telah dibuang.');
-    }
-
-    function tukarSubTabPangkalan(tab) {
-      const pHsp = document.getElementById('panel-pangkalan-hsp');
-      const pMinggu = document.getElementById('panel-pangkalan-minggu');
-      const bHsp = document.getElementById('btn-subtab-hsp');
-      const bMinggu = document.getElementById('btn-subtab-minggu');
-      const ialahHsp = tab === 'hsp';
-      if (pHsp) pHsp.classList.toggle('hidden', !ialahHsp);
-      if (pMinggu) pMinggu.classList.toggle('hidden', ialahHsp);
-      if (bHsp) {
-        bHsp.className = ialahHsp
-          ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold cursor-pointer'
-          : 'px-3 py-1 rounded-lg text-slate-700 hover:bg-white text-xs font-bold cursor-pointer';
-      }
-      if (bMinggu) {
-        bMinggu.className = !ialahHsp
-          ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold cursor-pointer'
-          : 'px-3 py-1 rounded-lg text-slate-700 hover:bg-white text-xs font-bold cursor-pointer';
-      }
-      if (!ialahHsp) paparJadualTaburanMingguKKQ();
-    }
-
-    function renderPangkalanHSP() {
-      const kadWrap = document.getElementById('kad-bidang-kkq');
-      const semua = DATA_HSP_KKQ[tingkatanAktif] || [];
-      if (kadWrap) {
-        kadWrap.innerHTML = BIDANG_KKQ.map(b => {
-          const bil = semua.filter(x => x.bidang === b.id).length;
-          return `
-            <div class="rounded-2xl p-4 bg-gradient-to-br ${b.warna} text-white shadow-md flex flex-col justify-between gap-2">
-              <div class="flex items-start justify-between gap-2">
-                <span class="rtl-arabic text-xl font-bold leading-tight">${b.jawi}</span>
-                <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold whitespace-nowrap">${bil} Topik</span>
-              </div>
-              <p class="text-xs font-extrabold text-white/95">${b.nama}</p>
+            <div class="flex items-center gap-1.5 pt-1 border-t border-white/20">
+              <button type="button" onclick="bukaModalEditKadTopikKKQ('${b.id}')" class="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white text-slate-900 text-[10px] font-extrabold cursor-pointer">✏️ Sunting Kad</button>
             </div>
-          `;
-        }).join('');
-      }
-      paparJadualHSP();
-      paparJadualTaburanMingguKKQ();
+          </div>
+        `;
+      }).join('');
     }
 
     function paparJadualTaburanMingguKKQ() {
@@ -3508,34 +3632,61 @@
         return `minggu ${m.minggu} ${b?.nama || ''} ${b?.jawi || ''} ${m.kod || ''} ${m.catatan || ''}`.toLowerCase().includes(q);
       });
 
-      if (!senarai.length) {
-        tb.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-500">Tiada rekod minggu sepadan.</td></tr>';
-        return;
-      }
-
       tb.innerHTML = senarai.map(m => {
         const b = BIDANG_KKQ.find(k => k.id === m.bidang);
         const hsp = (DATA_HSP_KKQ[tingkatanAktif] || []).find(x => x.bidang === m.bidang && x.kod === m.kod);
-        const tajukJawi = hsp ? `${hsp.kod} — ${tukarKeJawi(hsp.tajuk)}` : (m.kod || '-');
+        const mingguJawi = `ميڠݢو ${tukarAngkaKeJawi(m.minggu)}`;
+        const bidangJawi = b?.jawi || (m.bidang ? tukarKeJawi(m.bidang) : '-');
+        const tajukJawi = hsp
+          ? `${tukarAngkaKeJawi(hsp.kod)} — ${hsp.tajukJawi || tukarKeJawi(hsp.tajuk)}`
+          : (m.kod ? tukarAngkaKeJawi(m.kod) : '-');
+        const catatanJawi = m.catatan ? tukarKeJawi(m.catatan) : '-';
+
         return `
           <tr class="hover:bg-emerald-50/40">
-            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap align-top">Minggu ${m.minggu}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap text-right align-top">
-              ${b ? `<span class="px-2.5 py-1 rounded-lg border text-sm sm:text-base font-bold rtl-arabic ${b.badge}">${b.jawi}</span>` : '<span class="text-xs text-slate-400">-</span>'}
-            </td>
-            <td class="py-2.5 px-3 text-right rtl-arabic text-base sm:text-lg font-bold text-slate-900 leading-relaxed align-top">${tajukJawi}</td>
-            <td class="py-2.5 px-3 text-right rtl-arabic text-sm sm:text-base text-slate-700 leading-relaxed align-top">${m.catatan ? tukarKeJawi(m.catatan) : '-'}</td>
-            <td class="py-2.5 px-3 text-center align-top">
-              <div class="flex flex-col gap-1 items-stretch min-w-[100px]">
-                <button type="button" onclick="bukaModalSuntingMingguKKQ(${m.minggu})" class="px-2 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-extrabold cursor-pointer">✏️ Sunting</button>
-                <button type="button" onclick="kosongkanMingguKKQ(${m.minggu})" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">🧹 Kosongkan</button>
-                <button type="button" onclick="padamMingguKKQ(${m.minggu})" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-extrabold cursor-pointer">🗑️ Padam</button>
-                <button type="button" onclick="janaRPHDariMinggu(${m.minggu})" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">⚡ Jana RPH</button>
+            <td class="py-2 px-3 font-bold text-slate-900 whitespace-nowrap rtl-arabic text-sm">${mingguJawi}</td>
+            <td class="py-2 px-3 text-right"><span class="px-2.5 py-0.5 rounded-lg border text-sm font-bold rtl-arabic ${b?.badge || 'bg-slate-100 text-slate-800 border-slate-200'}">${bidangJawi}</span></td>
+            <td class="py-2 px-3 font-bold text-slate-900 text-right rtl-arabic text-sm sm:text-base leading-relaxed">${tajukJawi}</td>
+            <td class="py-2 px-3 text-slate-700 text-right rtl-arabic text-sm leading-relaxed">${catatanJawi}</td>
+            <td class="py-2 px-3 text-center whitespace-nowrap">
+              <div class="inline-flex gap-1">
+                <button type="button" onclick="bukaModalSuntingMingguKKQ(${m.minggu})" class="px-2 py-1 rounded bg-amber-100 text-amber-950 font-bold cursor-pointer">Sunting</button>
+                <button type="button" onclick="janaRPHDariMinggu(${m.minggu})" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold cursor-pointer">RPH</button>
+                <button type="button" onclick="kosongkanMingguKKQ(${m.minggu})" class="px-2 py-1 rounded bg-slate-100 text-slate-700 font-bold cursor-pointer">Kosong</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
+    }
+
+    function tukarSubTabPangkalan(tab) {
+      const isHsp = tab !== 'minggu';
+      document.getElementById('panel-pangkalan-hsp')?.classList.toggle('hidden', !isHsp);
+      document.getElementById('panel-pangkalan-minggu')?.classList.toggle('hidden', isHsp);
+
+      const btnHsp = document.getElementById('btn-subtab-hsp');
+      const btnMgg = document.getElementById('btn-subtab-minggu');
+      if (btnHsp) {
+        btnHsp.className = isHsp
+          ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold cursor-pointer'
+          : 'px-3 py-1 rounded-lg text-slate-700 hover:bg-white text-xs font-bold cursor-pointer';
+      }
+      if (btnMgg) {
+        btnMgg.className = !isHsp
+          ? 'px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold cursor-pointer'
+          : 'px-3 py-1 rounded-lg text-slate-700 hover:bg-white text-xs font-bold cursor-pointer';
+      }
+
+      if (isHsp) paparJadualHSP();
+      else paparJadualTaburanMingguKKQ();
+    }
+
+    function renderPangkalanHSP() {
+      segerakInputJumlahMingguKKQ();
+      paparKadBidangKKQ();
+      paparJadualHSP();
+      paparJadualTaburanMingguKKQ();
     }
 
     function janaDariHSP(bidang, kod) {
@@ -3548,6 +3699,35 @@
       const selT = document.getElementById('sel-topik');
       if (selT && idx >= 0) selT.value = String(idx);
       janaDrafRPHAutomatik(true);
+    }
+
+    function muatBidangCustom() {
+      try {
+        const raw = localStorage.getItem('kkq_bidang_custom_v1');
+        if (!raw) return;
+        const custom = JSON.parse(raw);
+        if (!custom || typeof custom !== 'object') return;
+        BIDANG_KKQ.forEach(b => {
+          if (custom[b.id]) {
+            if (custom[b.id].nama) b.nama = custom[b.id].nama;
+            if (custom[b.id].jawi) b.jawi = custom[b.id].jawi;
+          }
+        });
+      } catch (e) {}
+    }
+
+    function muatHSPCustom() {
+      try {
+        const raw = localStorage.getItem('kkq_hsp_custom_v1');
+        if (!raw) return;
+        const custom = JSON.parse(raw);
+        if (!custom || typeof custom !== 'object') return;
+        [1, 2, 3, 4, 5].forEach(t => {
+          if (Array.isArray(custom[t]) && custom[t].length) {
+            DATA_HSP_KKQ[t] = custom[t];
+          }
+        });
+      } catch (e) {}
     }
 
     window.onload = function() {
@@ -3573,6 +3753,186 @@
       renderRekodRPH();
       paparRankingPrestasiKKQ();
     };
+
+    function paparTetapan() {
+      const elDash = document.getElementById('header-nama-dashboard');
+      if (elDash) elDash.textContent = tetapan.namaDashboard || 'Dashboard Kelas Kemahiran Al-Quran (KKQ)';
+
+      const elSek = document.getElementById('header-nama-sekolah');
+      const elGuru = document.getElementById('header-nama-guru');
+      const elPembahagi = document.getElementById('header-pembahagi-profil');
+      if (elSek) {
+        elSek.textContent = tetapan.sekolahBm || '';
+        elSek.classList.toggle('hidden', !tetapan.sekolahBm);
+      }
+      if (elGuru) {
+        elGuru.textContent = tetapan.namaGuru || '';
+        elGuru.classList.toggle('hidden', !tetapan.namaGuru);
+      }
+      if (elPembahagi) {
+        elPembahagi.classList.toggle('hidden', !(tetapan.sekolahBm && tetapan.namaGuru));
+      }
+
+      const avatar = document.getElementById('header-guru-avatar');
+      if (avatar) {
+        if (tetapan.gambarGuru) {
+          avatar.innerHTML = `<img src="${tetapan.gambarGuru}" alt="Profil Guru" class="w-full h-full object-cover">`;
+        } else {
+          avatar.textContent = 'KKQ';
+        }
+      }
+
+      const rphHeaderSek = document.getElementById('rph-header-sekolah');
+      const rphLogos = document.getElementById('rph-header-logos');
+      const logoKpm = document.getElementById('out-rph-logo-kpm');
+      const logoSek = document.getElementById('out-rph-logo');
+      const sekBm = document.getElementById('out-rph-sekolah-bm');
+      const sekAr = document.getElementById('out-rph-sekolah-arab');
+
+      if (logoKpm) {
+        logoKpm.src = tetapan.logoKpm || '';
+        logoKpm.classList.toggle('hidden', !tetapan.logoKpm);
+      }
+      if (logoSek) {
+        logoSek.src = tetapan.logoSekolah || '';
+        logoSek.classList.toggle('hidden', !tetapan.logoSekolah);
+      }
+      if (rphLogos) {
+        rphLogos.classList.toggle('hidden', !(tetapan.logoKpm || tetapan.logoSekolah));
+      }
+      if (sekBm) {
+        sekBm.textContent = tetapan.sekolahBm || '';
+        sekBm.classList.toggle('hidden', !tetapan.sekolahBm);
+      }
+      if (sekAr) {
+        sekAr.textContent = tetapan.sekolahArab || '';
+        sekAr.classList.toggle('hidden', !tetapan.sekolahArab);
+      }
+      if (rphHeaderSek) {
+        const adaInfo = Boolean(tetapan.logoKpm || tetapan.logoSekolah || tetapan.sekolahBm || tetapan.sekolahArab);
+        rphHeaderSek.classList.toggle('hidden', !adaInfo);
+      }
+
+      const tajukAr = document.getElementById('out-rph-tajuk-arab');
+      const tajukBm = document.getElementById('out-rph-tajuk-bm');
+      const subtajuk = document.getElementById('out-rph-subtajuk');
+      if (tajukAr && tetapan.rphTajukArab) tajukAr.textContent = tetapan.rphTajukArab;
+      if (tajukBm && tetapan.rphTajukBm) tajukBm.textContent = tetapan.rphTajukBm;
+      if (subtajuk && tetapan.rphSubtajuk) subtajuk.textContent = tetapan.rphSubtajuk;
+    }
+
+    function bukaModalTetapan() {
+      const m = document.getElementById('modal-tetapan');
+      if (!m) return;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('in-tet-nama-dash', tetapan.namaDashboard);
+      setVal('in-tet-guru', tetapan.namaGuru);
+      setVal('in-tet-sek-bm', tetapan.sekolahBm);
+      setVal('in-tet-sek-ar', tetapan.sekolahArab);
+      setVal('in-tet-rph-arab', tetapan.rphTajukArab);
+      setVal('in-tet-rph-bm', tetapan.rphTajukBm);
+      setVal('in-tet-rph-subtajuk', tetapan.rphSubtajuk);
+      setVal('in-tet-gdrive-url', tetapan.gdriveUrl);
+      setVal('in-tet-gdrive-folder', tetapan.gdriveFolderId);
+      setVal('in-tet-gsheets-url', tetapan.gsheetsUrl);
+      kemaskiniPratontonHeaderTetapanKKQ();
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function kemaskiniPratontonHeaderTetapanKKQ() {
+      const getVal = id => (document.getElementById(id)?.value || '').trim();
+      const namaGuru = getVal('in-tet-guru');
+      const sekBm = getVal('in-tet-sek-bm');
+      const sekAr = getVal('in-tet-sek-ar');
+      const tajukAr = getVal('in-tet-rph-arab') || tetapan.rphTajukArab || '';
+      const tajukBm = getVal('in-tet-rph-bm') || tetapan.rphTajukBm || '';
+      const subtajuk = getVal('in-tet-rph-subtajuk') || `KELAS KEMAHIRAN AL-QURAN (KKQ) • TINGKATAN ${tingkatanAktif}`;
+
+      const guruBox = document.getElementById('pratonton-gambar-guru-modal');
+      if (guruBox) {
+        if (tetapan.gambarGuru) {
+          guruBox.innerHTML = `<img src="${tetapan.gambarGuru}" alt="Profil Guru" class="w-full h-full object-cover">`;
+        } else {
+          const huruf = (namaGuru || 'GURU').trim().slice(0, 4).toUpperCase();
+          guruBox.innerHTML = `<span class="text-xs font-extrabold text-indigo-700">${huruf}</span>`;
+        }
+      }
+
+      const setImg = (id, src) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.src = src || '';
+        img.classList.toggle('hidden', !src);
+      };
+      setImg('pratonton-logo-sekolah-modal', tetapan.logoSekolah);
+      setImg('pratonton-logo-kpm-modal', tetapan.logoKpm);
+      setImg('pratonton-rph-logo-sek-img', tetapan.logoSekolah);
+      setImg('pratonton-rph-logo-kpm-img', tetapan.logoKpm);
+
+      const logosWrap = document.getElementById('pratonton-rph-logos-modal');
+      if (logosWrap) {
+        logosWrap.classList.toggle('hidden', !(tetapan.logoSekolah || tetapan.logoKpm));
+      }
+
+      const setTextVis = (id, text) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text || '';
+        el.classList.toggle('hidden', !text);
+      };
+      setTextVis('pratonton-rph-sekolah-bm-modal', sekBm);
+      setTextVis('pratonton-rph-sekolah-ar-modal', sekAr);
+      setTextVis('pratonton-rph-tajuk-ar-modal', tajukAr);
+      setTextVis('pratonton-rph-tajuk-bm-modal', tajukBm);
+      setTextVis('pratonton-rph-subtajuk-modal', subtajuk);
+    }
+
+    function muatImejTetapan(input, medan) {
+      const file = input?.files?.[0];
+      if (!file || !medan) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        tetapan[medan] = String(ev.target?.result || '');
+        kemaskiniPratontonHeaderTetapanKKQ();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function buangImejTetapan(medan) {
+      if (!medan) return;
+      tetapan[medan] = '';
+      kemaskiniPratontonHeaderTetapanKKQ();
+    }
+
+    function tutupModalTetapan() {
+      const m = document.getElementById('modal-tetapan');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function simpanTetapan(event) {
+      event.preventDefault();
+      const getVal = id => (document.getElementById(id)?.value || '').trim();
+      tetapan = {
+        ...tetapan,
+        namaDashboard: getVal('in-tet-nama-dash') || 'Dashboard Kelas Kemahiran Al-Quran (KKQ)',
+        namaGuru: getVal('in-tet-guru'),
+        sekolahBm: getVal('in-tet-sek-bm'),
+        sekolahArab: getVal('in-tet-sek-ar'),
+        rphTajukArab: getVal('in-tet-rph-arab') || 'رنجڠن فڠاجرن هارين  کلس کماهرن القرءان',
+        rphTajukBm: getVal('in-tet-rph-bm') || 'RANCANGAN PENGAJARAN HARIAN (RPH)',
+        rphSubtajuk: getVal('in-tet-rph-subtajuk') || `KELAS KEMAHIRAN AL-QURAN (KKQ) • TINGKATAN ${tingkatanAktif}`,
+        gdriveUrl: getVal('in-tet-gdrive-url'),
+        gdriveFolderId: getVal('in-tet-gdrive-folder'),
+        gsheetsUrl: getVal('in-tet-gsheets-url')
+      };
+      try {
+        localStorage.setItem(KUNCI_TETAPAN, JSON.stringify(tetapan));
+      } catch (e) {}
+      paparTetapan();
+      tutupModalTetapan();
+      toast('Tetapan dashboard KKQ berjaya disimpan!');
+    }
   </script>
 </body>
 </html>
